@@ -1,0 +1,2391 @@
+{
+  "eval_set": "insurance_clause_retrieval_50",
+  "eval_file": "D:\\code\\hm-insurance\\agent-service\\data\\eval\\retrieval_eval_50.json",
+  "k": 5,
+  "fetch_k": 10,
+  "n": 50,
+  "metric": "Recall@5（每题金标父条款章节；top-5 子块映射父块后任一命中即算命中）",
+  "summary": {
+    "dense": {
+      "label": "稠密向量检索",
+      "n": 50,
+      "recall_at_5": 1.0,
+      "hit_count": 50,
+      "mrr_at_5": 0.9283333333333335,
+      "avg_latency_ms": 7.630332000553608,
+      "top1_accuracy": 0.88,
+      "top3_accuracy": 0.98
+    },
+    "hybrid_rrf": {
+      "label": "混合检索（稠密+BM25，RRF）",
+      "n": 50,
+      "recall_at_5": 1.0,
+      "hit_count": 50,
+      "mrr_at_5": 0.9233333333333335,
+      "avg_latency_ms": 9.595619996543974,
+      "top1_accuracy": 0.86,
+      "top3_accuracy": 1.0
+    },
+    "hybrid_rerank": {
+      "label": "混合检索+gte-rerank-v2",
+      "n": 50,
+      "recall_at_5": 1.0,
+      "hit_count": 50,
+      "mrr_at_5": 0.94,
+      "avg_latency_ms": 461.9741780019831,
+      "top1_accuracy": 0.88,
+      "top3_accuracy": 1.0
+    }
+  },
+  "comparison": {
+    "dense_to_hybrid_rerank": {
+      "recall_at_5_left": 1.0,
+      "recall_at_5_right": 1.0,
+      "delta_recall_at_5_pp": 0.0,
+      "top1_left": 0.88,
+      "top1_right": 0.88,
+      "delta_top1_pp": 0.0,
+      "mrr_at_5_left": 0.9283333333333335,
+      "mrr_at_5_right": 0.94,
+      "delta_mrr_at_5": 0.011666666666666492,
+      "n": 50
+    },
+    "dense_to_hybrid_rrf": {
+      "recall_at_5_left": 1.0,
+      "recall_at_5_right": 1.0,
+      "delta_recall_at_5_pp": 0.0,
+      "top1_left": 0.88,
+      "top1_right": 0.86,
+      "delta_top1_pp": -2.0000000000000018,
+      "mrr_at_5_left": 0.9283333333333335,
+      "mrr_at_5_right": 0.9233333333333335,
+      "delta_mrr_at_5": -0.0050000000000000044,
+      "n": 50
+    },
+    "hybrid_rrf_to_hybrid_rerank": {
+      "recall_at_5_left": 1.0,
+      "recall_at_5_right": 1.0,
+      "delta_recall_at_5_pp": 0.0,
+      "top1_left": 0.86,
+      "top1_right": 0.88,
+      "delta_top1_pp": 2.0000000000000018,
+      "mrr_at_5_left": 0.9233333333333335,
+      "mrr_at_5_right": 0.94,
+      "delta_mrr_at_5": 0.016666666666666496,
+      "n": 50
+    }
+  },
+  "questions": [
+    {
+      "id": "Q001",
+      "product_id": 1,
+      "question": "给孩子买了信美星辰守护B款，投保后因病确诊合同约定的疾病，一般要等多久才能理赔？意外导致的也受这个限制吗？",
+      "gold_section_path": [
+        "1. 我们保什么",
+        "1.4 等待期"
+      ],
+      "gold_parent_id": "f14efcbe-ebe2-434b-a116-daa872a64d41",
+      "methods": {
+        "dense": {
+          "top5_parent_ids": [
+            "f14efcbe-ebe2-434b-a116-daa872a64d41",
+            "e5c64f43-34bc-4204-871e-68d38ac1a440",
+            "f14efcbe-ebe2-434b-a116-daa872a64d41",
+            "995a80a9-30bd-4b64-842e-5a71755bda87",
+            "d6c88d00-be2f-4a06-b1a6-69cf4d8f79c6"
+          ],
+          "hit": true,
+          "gold_rank": 1
+        },
+        "hybrid_rrf": {
+          "top5_parent_ids": [
+            "f14efcbe-ebe2-434b-a116-daa872a64d41",
+            "6cc3931c-2988-42b9-9eef-ae7fa2dd2dfd",
+            "9ad855c6-9e1c-490d-a12e-2f8be5552a06",
+            "e5c64f43-34bc-4204-871e-68d38ac1a440",
+            "f14efcbe-ebe2-434b-a116-daa872a64d41"
+          ],
+          "hit": true,
+          "gold_rank": 1
+        },
+        "hybrid_rerank": {
+          "top5_parent_ids": [
+            "9ad855c6-9e1c-490d-a12e-2f8be5552a06",
+            "f14efcbe-ebe2-434b-a116-daa872a64d41",
+            "bc4b53ec-7925-47a7-bdc3-f60bed48140c",
+            "bcc1a6ba-287a-40f3-84a7-a219bf6b497b",
+            "f14efcbe-ebe2-434b-a116-daa872a64d41"
+          ],
+          "hit": true,
+          "gold_rank": 2
+        }
+      }
+    },
+    {
+      "id": "Q002",
+      "product_id": 1,
+      "question": "孩子确诊合同约定的轻度疾病，这项保险金按基本保险金额的多少比例给付？",
+      "gold_section_path": [
+        "1. 我们保什么",
+        "1.5 保险责任",
+        "1.5.1 必选责任",
+        "1.5.1.3 轻度疾病保险金"
+      ],
+      "gold_parent_id": "0e179df6-67a9-46eb-8575-667457734bbf",
+      "methods": {
+        "dense": {
+          "top5_parent_ids": [
+            "0e179df6-67a9-46eb-8575-667457734bbf",
+            "bc4b53ec-7925-47a7-bdc3-f60bed48140c",
+            "268c601c-6159-454c-87f4-35cd8cd5727c",
+            "a1111e48-c29a-4dc2-8ec8-439f3f1f3a9e",
+            "84f91b20-8c7f-452f-9a7b-0dfd280c902d"
+          ],
+          "hit": true,
+          "gold_rank": 1
+        },
+        "hybrid_rrf": {
+          "top5_parent_ids": [
+            "0e179df6-67a9-46eb-8575-667457734bbf",
+            "bc4b53ec-7925-47a7-bdc3-f60bed48140c",
+            "84f91b20-8c7f-452f-9a7b-0dfd280c902d",
+            "a1111e48-c29a-4dc2-8ec8-439f3f1f3a9e",
+            "ec19ffb9-1c8b-441f-aab0-4d94fad59d67"
+          ],
+          "hit": true,
+          "gold_rank": 1
+        },
+        "hybrid_rerank": {
+          "top5_parent_ids": [
+            "0e179df6-67a9-46eb-8575-667457734bbf",
+            "bc4b53ec-7925-47a7-bdc3-f60bed48140c",
+            "ec19ffb9-1c8b-441f-aab0-4d94fad59d67",
+            "84f91b20-8c7f-452f-9a7b-0dfd280c902d",
+            "a1111e48-c29a-4dc2-8ec8-439f3f1f3a9e"
+          ],
+          "hit": true,
+          "gold_rank": 1
+        }
+      }
+    },
+    {
+      "id": "Q003",
+      "product_id": 1,
+      "question": "孩子确诊合同约定的罕见疾病并符合重度疾病赔付条件，除了重疾保险金，还能额外赔多少？",
+      "gold_section_path": [
+        "1. 我们保什么",
+        "1.5 保险责任",
+        "1.5.1 必选责任",
+        "1.5.1.11 首次罕见疾病保险金"
+      ],
+      "gold_parent_id": "05c04f4e-6596-4b94-b3f1-912069b8e10f",
+      "methods": {
+        "dense": {
+          "top5_parent_ids": [
+            "70e6b1e8-2108-4d16-905b-9b61f72bb82a",
+            "70e6b1e8-2108-4d16-905b-9b61f72bb82a",
+            "05c04f4e-6596-4b94-b3f1-912069b8e10f",
+            "70e6b1e8-2108-4d16-905b-9b61f72bb82a",
+            "6cc3931c-2988-42b9-9eef-ae7fa2dd2dfd"
+          ],
+          "hit": true,
+          "gold_rank": 3
+        },
+        "hybrid_rrf": {
+          "top5_parent_ids": [
+            "70e6b1e8-2108-4d16-905b-9b61f72bb82a",
+            "70e6b1e8-2108-4d16-905b-9b61f72bb82a",
+            "05c04f4e-6596-4b94-b3f1-912069b8e10f",
+            "70e6b1e8-2108-4d16-905b-9b61f72bb82a",
+            "4b074206-cc79-432f-84d5-c09356188270"
+          ],
+          "hit": true,
+          "gold_rank": 3
+        },
+        "hybrid_rerank": {
+          "top5_parent_ids": [
+            "70e6b1e8-2108-4d16-905b-9b61f72bb82a",
+            "05c04f4e-6596-4b94-b3f1-912069b8e10f",
+            "70e6b1e8-2108-4d16-905b-9b61f72bb82a",
+            "6cc3931c-2988-42b9-9eef-ae7fa2dd2dfd",
+            "70e6b1e8-2108-4d16-905b-9b61f72bb82a"
+          ],
+          "hit": true,
+          "gold_rank": 2
+        }
+      }
+    },
+    {
+      "id": "Q004",
+      "product_id": 1,
+      "question": "如果孩子的轻度疾病是意外伤害导致的，除了轻度疾病保险金，还能额外赔多少？",
+      "gold_section_path": [
+        "1. 我们保什么",
+        "1.5 保险责任",
+        "1.5.1 必选责任",
+        "1.5.1.6 首次轻度疾病意外保险金"
+      ],
+      "gold_parent_id": "bc4b53ec-7925-47a7-bdc3-f60bed48140c",
+      "methods": {
+        "dense": {
+          "top5_parent_ids": [
+            "0e179df6-67a9-46eb-8575-667457734bbf",
+            "bc4b53ec-7925-47a7-bdc3-f60bed48140c",
+            "70e6b1e8-2108-4d16-905b-9b61f72bb82a",
+            "bcc1a6ba-287a-40f3-84a7-a219bf6b497b",
+            "6cc3931c-2988-42b9-9eef-ae7fa2dd2dfd"
+          ],
+          "hit": true,
+          "gold_rank": 2
+        },
+        "hybrid_rrf": {
+          "top5_parent_ids": [
+            "0e179df6-67a9-46eb-8575-667457734bbf",
+            "bc4b53ec-7925-47a7-bdc3-f60bed48140c",
+            "6cc3931c-2988-42b9-9eef-ae7fa2dd2dfd",
+            "268c601c-6159-454c-87f4-35cd8cd5727c",
+            "84f91b20-8c7f-452f-9a7b-0dfd280c902d"
+          ],
+          "hit": true,
+          "gold_rank": 2
+        },
+        "hybrid_rerank": {
+          "top5_parent_ids": [
+            "0e179df6-67a9-46eb-8575-667457734bbf",
+            "bc4b53ec-7925-47a7-bdc3-f60bed48140c",
+            "6cc3931c-2988-42b9-9eef-ae7fa2dd2dfd",
+            "268c601c-6159-454c-87f4-35cd8cd5727c",
+            "84f91b20-8c7f-452f-9a7b-0dfd280c902d"
+          ],
+          "hit": true,
+          "gold_rank": 2
+        }
+      }
+    },
+    {
+      "id": "Q005",
+      "product_id": 1,
+      "question": "签收合同后觉得不合适，多少天内可以退保并退回保费？",
+      "gold_section_path": [
+        "6. 如何退保",
+        "6.1 犹豫期"
+      ],
+      "gold_parent_id": "83defc51-90c0-4d48-af7f-cb75588aba5b",
+      "methods": {
+        "dense": {
+          "top5_parent_ids": [
+            "83defc51-90c0-4d48-af7f-cb75588aba5b",
+            "f0d0ba02-8513-442b-bca8-f03544d23ceb",
+            "1e764078-2d1f-4f4b-9a71-c8303e68ca05",
+            "25361434-299b-45bf-b828-15942563952f",
+            "c897547e-ce97-4159-9fd3-369727433167"
+          ],
+          "hit": true,
+          "gold_rank": 1
+        },
+        "hybrid_rrf": {
+          "top5_parent_ids": [
+            "83defc51-90c0-4d48-af7f-cb75588aba5b",
+            "f0d0ba02-8513-442b-bca8-f03544d23ceb",
+            "25361434-299b-45bf-b828-15942563952f",
+            "c897547e-ce97-4159-9fd3-369727433167",
+            "e5c64f43-34bc-4204-871e-68d38ac1a440"
+          ],
+          "hit": true,
+          "gold_rank": 1
+        },
+        "hybrid_rerank": {
+          "top5_parent_ids": [
+            "83defc51-90c0-4d48-af7f-cb75588aba5b",
+            "f0d0ba02-8513-442b-bca8-f03544d23ceb",
+            "25361434-299b-45bf-b828-15942563952f",
+            "1a610360-4af8-4c98-93d7-49dce43ddb2c",
+            "feb0304a-59aa-42e8-b489-22f8815ff60e"
+          ],
+          "hit": true,
+          "gold_rank": 1
+        }
+      }
+    },
+    {
+      "id": "Q006",
+      "product_id": 2,
+      "question": "达尔文12号重疾险的等待期是多久？因意外造成的重疾也要等吗？",
+      "gold_section_path": [
+        "复星联合优选 K 重大疾病保险（互联网）条款",
+        "2 提供的保障",
+        "2.3 保险责任",
+        "2.3.1 等待期"
+      ],
+      "gold_parent_id": "b083701e-b120-4afa-89ee-28a3e54abd00",
+      "methods": {
+        "dense": {
+          "top5_parent_ids": [
+            "b083701e-b120-4afa-89ee-28a3e54abd00",
+            "c63c8ba1-b038-4f0d-aad8-3c7db0aa85d9",
+            "17c52dfd-7355-4663-a275-0058f9fe479e",
+            "6661579b-3dea-481d-8b97-93f43823bdd6",
+            "ccdb4de6-bb74-43d2-8b76-6c8a6db9afdd"
+          ],
+          "hit": true,
+          "gold_rank": 1
+        },
+        "hybrid_rrf": {
+          "top5_parent_ids": [
+            "b083701e-b120-4afa-89ee-28a3e54abd00",
+            "c63c8ba1-b038-4f0d-aad8-3c7db0aa85d9",
+            "cf7ae2ad-d4fa-453c-a750-ebb29b14dd89",
+            "f10875d8-109e-4c57-b582-11607926a7df",
+            "17c52dfd-7355-4663-a275-0058f9fe479e"
+          ],
+          "hit": true,
+          "gold_rank": 1
+        },
+        "hybrid_rerank": {
+          "top5_parent_ids": [
+            "b083701e-b120-4afa-89ee-28a3e54abd00",
+            "cf7ae2ad-d4fa-453c-a750-ebb29b14dd89",
+            "698f3758-a8c9-426e-9643-ef7a4b04288f",
+            "ccdb4de6-bb74-43d2-8b76-6c8a6db9afdd",
+            "c63c8ba1-b038-4f0d-aad8-3c7db0aa85d9"
+          ],
+          "hit": true,
+          "gold_rank": 1
+        }
+      }
+    },
+    {
+      "id": "Q007",
+      "product_id": 2,
+      "question": "被保险人因意外导致首次重大疾病，按基本保险金额的多少比例给付？",
+      "gold_section_path": [
+        "复星联合优选 K 重大疾病保险（互联网）条款",
+        "2 提供的保障",
+        "2.3 保险责任",
+        "2.3.2 必选责任"
+      ],
+      "gold_parent_id": "c63c8ba1-b038-4f0d-aad8-3c7db0aa85d9",
+      "methods": {
+        "dense": {
+          "top5_parent_ids": [
+            "c63c8ba1-b038-4f0d-aad8-3c7db0aa85d9",
+            "cf7ae2ad-d4fa-453c-a750-ebb29b14dd89",
+            "cf7ae2ad-d4fa-453c-a750-ebb29b14dd89",
+            "cf7ae2ad-d4fa-453c-a750-ebb29b14dd89",
+            "cf7ae2ad-d4fa-453c-a750-ebb29b14dd89"
+          ],
+          "hit": true,
+          "gold_rank": 1
+        },
+        "hybrid_rrf": {
+          "top5_parent_ids": [
+            "c63c8ba1-b038-4f0d-aad8-3c7db0aa85d9",
+            "cf7ae2ad-d4fa-453c-a750-ebb29b14dd89",
+            "cf7ae2ad-d4fa-453c-a750-ebb29b14dd89",
+            "cf7ae2ad-d4fa-453c-a750-ebb29b14dd89",
+            "cf7ae2ad-d4fa-453c-a750-ebb29b14dd89"
+          ],
+          "hit": true,
+          "gold_rank": 1
+        },
+        "hybrid_rerank": {
+          "top5_parent_ids": [
+            "c63c8ba1-b038-4f0d-aad8-3c7db0aa85d9",
+            "cf7ae2ad-d4fa-453c-a750-ebb29b14dd89",
+            "cf7ae2ad-d4fa-453c-a750-ebb29b14dd89",
+            "cf7ae2ad-d4fa-453c-a750-ebb29b14dd89",
+            "cf7ae2ad-d4fa-453c-a750-ebb29b14dd89"
+          ],
+          "hit": true,
+          "gold_rank": 1
+        }
+      }
+    },
+    {
+      "id": "Q008",
+      "product_id": 2,
+      "question": "60岁前首次确诊重大疾病，如果投保了疾病关爱保险金，能额外赔多少？",
+      "gold_section_path": [
+        "复星联合优选 K 重大疾病保险（互联网）条款",
+        "2 提供的保障",
+        "2.3 保险责任",
+        "2.3.3 可选责任"
+      ],
+      "gold_parent_id": "cf7ae2ad-d4fa-453c-a750-ebb29b14dd89",
+      "methods": {
+        "dense": {
+          "top5_parent_ids": [
+            "cf7ae2ad-d4fa-453c-a750-ebb29b14dd89",
+            "cf7ae2ad-d4fa-453c-a750-ebb29b14dd89",
+            "cf7ae2ad-d4fa-453c-a750-ebb29b14dd89",
+            "cf7ae2ad-d4fa-453c-a750-ebb29b14dd89",
+            "cf7ae2ad-d4fa-453c-a750-ebb29b14dd89"
+          ],
+          "hit": true,
+          "gold_rank": 1
+        },
+        "hybrid_rrf": {
+          "top5_parent_ids": [
+            "cf7ae2ad-d4fa-453c-a750-ebb29b14dd89",
+            "cf7ae2ad-d4fa-453c-a750-ebb29b14dd89",
+            "cf7ae2ad-d4fa-453c-a750-ebb29b14dd89",
+            "cf7ae2ad-d4fa-453c-a750-ebb29b14dd89",
+            "cf7ae2ad-d4fa-453c-a750-ebb29b14dd89"
+          ],
+          "hit": true,
+          "gold_rank": 1
+        },
+        "hybrid_rerank": {
+          "top5_parent_ids": [
+            "cf7ae2ad-d4fa-453c-a750-ebb29b14dd89",
+            "cf7ae2ad-d4fa-453c-a750-ebb29b14dd89",
+            "cf7ae2ad-d4fa-453c-a750-ebb29b14dd89",
+            "cf7ae2ad-d4fa-453c-a750-ebb29b14dd89",
+            "cf7ae2ad-d4fa-453c-a750-ebb29b14dd89"
+          ],
+          "hit": true,
+          "gold_rank": 1
+        }
+      }
+    },
+    {
+      "id": "Q009",
+      "product_id": 2,
+      "question": "投保后想退保，犹豫期有几天？",
+      "gold_section_path": [
+        "复星联合优选 K 重大疾病保险（互联网）条款",
+        "1 合同订立",
+        "1.4 犹豫期"
+      ],
+      "gold_parent_id": "ccdb4de6-bb74-43d2-8b76-6c8a6db9afdd",
+      "methods": {
+        "dense": {
+          "top5_parent_ids": [
+            "ccdb4de6-bb74-43d2-8b76-6c8a6db9afdd",
+            "3fe32cd3-d3ff-4c8e-a855-4d7d283f88ad",
+            "24dabe8a-afbf-42ae-93c6-e1c07168972e",
+            "b083701e-b120-4afa-89ee-28a3e54abd00",
+            "f12d4d59-fc52-47a9-b583-e1f32bf5f818"
+          ],
+          "hit": true,
+          "gold_rank": 1
+        },
+        "hybrid_rrf": {
+          "top5_parent_ids": [
+            "ccdb4de6-bb74-43d2-8b76-6c8a6db9afdd",
+            "3fe32cd3-d3ff-4c8e-a855-4d7d283f88ad",
+            "f12d4d59-fc52-47a9-b583-e1f32bf5f818",
+            "ee4a8028-1507-49a0-a474-5627d0e0870a",
+            "ac8c4e1a-3fcb-489d-b5b3-f359e02efb6a"
+          ],
+          "hit": true,
+          "gold_rank": 1
+        },
+        "hybrid_rerank": {
+          "top5_parent_ids": [
+            "ccdb4de6-bb74-43d2-8b76-6c8a6db9afdd",
+            "3fe32cd3-d3ff-4c8e-a855-4d7d283f88ad",
+            "b083701e-b120-4afa-89ee-28a3e54abd00",
+            "ee4a8028-1507-49a0-a474-5627d0e0870a",
+            "34d66843-c994-4d90-b9e0-3da972d9eb4b"
+          ],
+          "hit": true,
+          "gold_rank": 1
+        }
+      }
+    },
+    {
+      "id": "Q010",
+      "product_id": 2,
+      "question": "提交重疾理赔资料后，保险公司一般多久作出核定？",
+      "gold_section_path": [
+        "复星联合优选 K 重大疾病保险（互联网）条款",
+        "3 保险金申领",
+        "3.6 保险金的给付"
+      ],
+      "gold_parent_id": "0f15d32b-859b-48c4-8dea-1172350c5811",
+      "methods": {
+        "dense": {
+          "top5_parent_ids": [
+            "0f15d32b-859b-48c4-8dea-1172350c5811",
+            "ac8c4e1a-3fcb-489d-b5b3-f359e02efb6a",
+            "b083701e-b120-4afa-89ee-28a3e54abd00",
+            "3519a259-26cd-4d1f-82fa-16165751e538",
+            "9faead48-91e7-4410-b966-5ae883670c06"
+          ],
+          "hit": true,
+          "gold_rank": 1
+        },
+        "hybrid_rrf": {
+          "top5_parent_ids": [
+            "0f15d32b-859b-48c4-8dea-1172350c5811",
+            "9faead48-91e7-4410-b966-5ae883670c06",
+            "3519a259-26cd-4d1f-82fa-16165751e538",
+            "ccdb4de6-bb74-43d2-8b76-6c8a6db9afdd",
+            "0bd80f0d-f165-42f4-bc81-a9c85062f71b"
+          ],
+          "hit": true,
+          "gold_rank": 1
+        },
+        "hybrid_rerank": {
+          "top5_parent_ids": [
+            "0f15d32b-859b-48c4-8dea-1172350c5811",
+            "0bd80f0d-f165-42f4-bc81-a9c85062f71b",
+            "cf7ae2ad-d4fa-453c-a750-ebb29b14dd89",
+            "3519a259-26cd-4d1f-82fa-16165751e538",
+            "9faead48-91e7-4410-b966-5ae883670c06"
+          ],
+          "hit": true,
+          "gold_rank": 1
+        }
+      }
+    },
+    {
+      "id": "Q011",
+      "product_id": 3,
+      "question": "医联有盟重疾险的等待期是多少天？意外导致的保险事故也要等吗？",
+      "gold_section_path": [
+        "复星联合医联有盟重大疾病保险（互联网）条款",
+        "2 提供的保障",
+        "2.3 保险责任",
+        "2.3.1 等待期"
+      ],
+      "gold_parent_id": "38e400a0-00a1-48cf-8ca1-391b830b8b80",
+      "methods": {
+        "dense": {
+          "top5_parent_ids": [
+            "38e400a0-00a1-48cf-8ca1-391b830b8b80",
+            "38e400a0-00a1-48cf-8ca1-391b830b8b80",
+            "8aaf7039-57b4-4c0f-b0eb-489626a06866",
+            "90397af6-6f82-4611-bce8-d18d90f90381",
+            "f9213723-d4f8-48f2-808c-36066346b552"
+          ],
+          "hit": true,
+          "gold_rank": 1
+        },
+        "hybrid_rrf": {
+          "top5_parent_ids": [
+            "38e400a0-00a1-48cf-8ca1-391b830b8b80",
+            "38e400a0-00a1-48cf-8ca1-391b830b8b80",
+            "1535a0cc-1a53-4511-a650-009c626efdf7",
+            "8aaf7039-57b4-4c0f-b0eb-489626a06866",
+            "1b10db47-2684-469f-bc71-d47cbd5ceed4"
+          ],
+          "hit": true,
+          "gold_rank": 1
+        },
+        "hybrid_rerank": {
+          "top5_parent_ids": [
+            "38e400a0-00a1-48cf-8ca1-391b830b8b80",
+            "38e400a0-00a1-48cf-8ca1-391b830b8b80",
+            "1535a0cc-1a53-4511-a650-009c626efdf7",
+            "ceb4cdc3-94e3-4fdd-beca-78bad4156e71",
+            "8aaf7039-57b4-4c0f-b0eb-489626a06866"
+          ],
+          "hit": true,
+          "gold_rank": 1
+        }
+      }
+    },
+    {
+      "id": "Q012",
+      "product_id": 3,
+      "question": "这个产品有健康管理系数，如果一直没完成健康管理项目，系数最低会降到多少？",
+      "gold_section_path": [
+        "复星联合医联有盟重大疾病保险（互联网）条款",
+        "2 提供的保障",
+        "2.3 保险责任",
+        "2.3.2 健康管理系数"
+      ],
+      "gold_parent_id": "ca511611-4723-4195-aa87-a58470d06c18",
+      "methods": {
+        "dense": {
+          "top5_parent_ids": [
+            "ca511611-4723-4195-aa87-a58470d06c18",
+            "4b139f03-2c1d-4daa-8267-f1d803693cda",
+            "117581b1-7f28-4b08-973c-53e77c39a939",
+            "4b139f03-2c1d-4daa-8267-f1d803693cda",
+            "3c015f4a-94f1-47ea-8b60-430674b04d46"
+          ],
+          "hit": true,
+          "gold_rank": 1
+        },
+        "hybrid_rrf": {
+          "top5_parent_ids": [
+            "ca511611-4723-4195-aa87-a58470d06c18",
+            "4b139f03-2c1d-4daa-8267-f1d803693cda",
+            "4b139f03-2c1d-4daa-8267-f1d803693cda",
+            "3c015f4a-94f1-47ea-8b60-430674b04d46",
+            "3c015f4a-94f1-47ea-8b60-430674b04d46"
+          ],
+          "hit": true,
+          "gold_rank": 1
+        },
+        "hybrid_rerank": {
+          "top5_parent_ids": [
+            "ca511611-4723-4195-aa87-a58470d06c18",
+            "4b139f03-2c1d-4daa-8267-f1d803693cda",
+            "3c015f4a-94f1-47ea-8b60-430674b04d46",
+            "3c015f4a-94f1-47ea-8b60-430674b04d46",
+            "4b139f03-2c1d-4daa-8267-f1d803693cda"
+          ],
+          "hit": true,
+          "gold_rank": 1
+        }
+      }
+    },
+    {
+      "id": "Q013",
+      "product_id": 3,
+      "question": "医联有盟的一般医疗保险金每年和终身最高分别能赔多少？",
+      "gold_section_path": [
+        "复星联合医联有盟重大疾病保险（互联网）条款",
+        "2 提供的保障",
+        "2.3 保险责任",
+        "2.3.3 必选责任"
+      ],
+      "gold_parent_id": "4b139f03-2c1d-4daa-8267-f1d803693cda",
+      "methods": {
+        "dense": {
+          "top5_parent_ids": [
+            "4b139f03-2c1d-4daa-8267-f1d803693cda",
+            "6a0ece52-8c3d-4d13-a6f3-590aeef31089",
+            "4b139f03-2c1d-4daa-8267-f1d803693cda",
+            "93e89687-c709-4b24-b0d1-4652b6dfe112",
+            "4b139f03-2c1d-4daa-8267-f1d803693cda"
+          ],
+          "hit": true,
+          "gold_rank": 1
+        },
+        "hybrid_rrf": {
+          "top5_parent_ids": [
+            "4b139f03-2c1d-4daa-8267-f1d803693cda",
+            "4b139f03-2c1d-4daa-8267-f1d803693cda",
+            "93e89687-c709-4b24-b0d1-4652b6dfe112",
+            "4b139f03-2c1d-4daa-8267-f1d803693cda",
+            "724ee71d-d28a-4751-b361-7e4138710ffb"
+          ],
+          "hit": true,
+          "gold_rank": 1
+        },
+        "hybrid_rerank": {
+          "top5_parent_ids": [
+            "4b139f03-2c1d-4daa-8267-f1d803693cda",
+            "4b139f03-2c1d-4daa-8267-f1d803693cda",
+            "93e89687-c709-4b24-b0d1-4652b6dfe112",
+            "4b139f03-2c1d-4daa-8267-f1d803693cda",
+            "ae43c234-356f-4334-b37d-d50a810e0bc5"
+          ],
+          "hit": true,
+          "gold_rank": 1
+        }
+      }
+    },
+    {
+      "id": "Q014",
+      "product_id": 3,
+      "question": "医联有盟的保单贷款最多能借现金价值的多少？一次最长能借多久？",
+      "gold_section_path": [
+        "复星联合医联有盟重大疾病保险（互联网）条款",
+        "5 现金价值权益",
+        "5.2 保单贷款"
+      ],
+      "gold_parent_id": "9f46812c-2423-46bd-9662-0b4b3042b7b6",
+      "methods": {
+        "dense": {
+          "top5_parent_ids": [
+            "9f46812c-2423-46bd-9662-0b4b3042b7b6",
+            "117581b1-7f28-4b08-973c-53e77c39a939",
+            "37a05dd5-8522-48f5-8154-2029b4872bbf",
+            "4b139f03-2c1d-4daa-8267-f1d803693cda",
+            "e9d4f5de-f000-413b-ab04-ba5e1cbad8ce"
+          ],
+          "hit": true,
+          "gold_rank": 1
+        },
+        "hybrid_rrf": {
+          "top5_parent_ids": [
+            "9f46812c-2423-46bd-9662-0b4b3042b7b6",
+            "117581b1-7f28-4b08-973c-53e77c39a939",
+            "37a05dd5-8522-48f5-8154-2029b4872bbf",
+            "3c728669-9c06-4d32-b10b-15ee3434b387",
+            "4b139f03-2c1d-4daa-8267-f1d803693cda"
+          ],
+          "hit": true,
+          "gold_rank": 1
+        },
+        "hybrid_rerank": {
+          "top5_parent_ids": [
+            "9f46812c-2423-46bd-9662-0b4b3042b7b6",
+            "117581b1-7f28-4b08-973c-53e77c39a939",
+            "37a05dd5-8522-48f5-8154-2029b4872bbf",
+            "4b139f03-2c1d-4daa-8267-f1d803693cda",
+            "5e639260-9a8c-4c24-bf32-d9b3240125a6"
+          ],
+          "hit": true,
+          "gold_rank": 1
+        }
+      }
+    },
+    {
+      "id": "Q015",
+      "product_id": 3,
+      "question": "签收合同后犹豫期内退保，能全额退保费吗？",
+      "gold_section_path": [
+        "复星联合医联有盟重大疾病保险（互联网）条款",
+        "1 合同订立",
+        "1.4 犹豫期"
+      ],
+      "gold_parent_id": "ceb4cdc3-94e3-4fdd-beca-78bad4156e71",
+      "methods": {
+        "dense": {
+          "top5_parent_ids": [
+            "ceb4cdc3-94e3-4fdd-beca-78bad4156e71",
+            "5b7f5c1a-08f0-4a94-bce8-39a4b3b2fa1b",
+            "e7831f29-e9d9-4120-9fcd-c9cc6f5b56a2",
+            "0af0ccbe-fa5d-494d-89b5-f46394d81da6",
+            "d352f030-4c64-4b28-b801-eee17745fc2a"
+          ],
+          "hit": true,
+          "gold_rank": 1
+        },
+        "hybrid_rrf": {
+          "top5_parent_ids": [
+            "ceb4cdc3-94e3-4fdd-beca-78bad4156e71",
+            "5b7f5c1a-08f0-4a94-bce8-39a4b3b2fa1b",
+            "fdab3fb1-9e41-47b4-81cd-fddb011ddbc1",
+            "38e400a0-00a1-48cf-8ca1-391b830b8b80",
+            "647e238b-f939-4a03-8086-1f9ffa69ef36"
+          ],
+          "hit": true,
+          "gold_rank": 1
+        },
+        "hybrid_rerank": {
+          "top5_parent_ids": [
+            "ceb4cdc3-94e3-4fdd-beca-78bad4156e71",
+            "5b7f5c1a-08f0-4a94-bce8-39a4b3b2fa1b",
+            "38e400a0-00a1-48cf-8ca1-391b830b8b80",
+            "647e238b-f939-4a03-8086-1f9ffa69ef36",
+            "3c728669-9c06-4d32-b10b-15ee3434b387"
+          ],
+          "hit": true,
+          "gold_rank": 1
+        }
+      }
+    },
+    {
+      "id": "Q016",
+      "product_id": 4,
+      "question": "星相守2号长期医疗险保证续保多少年？",
+      "gold_section_path": [
+        "复星联合优选二号长期住院医疗保险（费率可调）（互联网）条款",
+        "2 提供的保障",
+        "2.3 续保和保证续保"
+      ],
+      "gold_parent_id": "1304fc4f-37f2-4392-b567-747c25715c1e",
+      "methods": {
+        "dense": {
+          "top5_parent_ids": [
+            "1304fc4f-37f2-4392-b567-747c25715c1e",
+            "1304fc4f-37f2-4392-b567-747c25715c1e",
+            "d8a1babe-6062-4420-af35-2f01ab03d98d",
+            "c93fa543-88c5-421b-b855-ca8925fd0c53",
+            "48665fcb-214f-4ee8-bad4-ba88d3d873eb"
+          ],
+          "hit": true,
+          "gold_rank": 1
+        },
+        "hybrid_rrf": {
+          "top5_parent_ids": [
+            "1304fc4f-37f2-4392-b567-747c25715c1e",
+            "1304fc4f-37f2-4392-b567-747c25715c1e",
+            "179d2f7e-d468-46ea-b0b3-d8b64f1d7a22",
+            "c93fa543-88c5-421b-b855-ca8925fd0c53",
+            "3f4fe6f0-bda6-4e6c-9258-785e39e0ebb5"
+          ],
+          "hit": true,
+          "gold_rank": 1
+        },
+        "hybrid_rerank": {
+          "top5_parent_ids": [
+            "1304fc4f-37f2-4392-b567-747c25715c1e",
+            "1304fc4f-37f2-4392-b567-747c25715c1e",
+            "d8a1babe-6062-4420-af35-2f01ab03d98d",
+            "3f4fe6f0-bda6-4e6c-9258-785e39e0ebb5",
+            "94ea2268-d9c0-4686-b350-54763c987eb5"
+          ],
+          "hit": true,
+          "gold_rank": 1
+        }
+      }
+    },
+    {
+      "id": "Q017",
+      "product_id": 4,
+      "question": "这款长期医疗险的等待期多久？因意外住院也要等吗？",
+      "gold_section_path": [
+        "复星联合优选二号长期住院医疗保险（费率可调）（互联网）条款",
+        "2 提供的保障",
+        "2.5 等待期"
+      ],
+      "gold_parent_id": "3f4fe6f0-bda6-4e6c-9258-785e39e0ebb5",
+      "methods": {
+        "dense": {
+          "top5_parent_ids": [
+            "3f4fe6f0-bda6-4e6c-9258-785e39e0ebb5",
+            "48665fcb-214f-4ee8-bad4-ba88d3d873eb",
+            "0530feee-b270-47c2-b1f2-6170e98a8796",
+            "df1bf1b4-67fa-43c5-b589-c92c8c05b835",
+            "e009fc22-f615-4df7-a22e-020d64d97707"
+          ],
+          "hit": true,
+          "gold_rank": 1
+        },
+        "hybrid_rrf": {
+          "top5_parent_ids": [
+            "3f4fe6f0-bda6-4e6c-9258-785e39e0ebb5",
+            "0530feee-b270-47c2-b1f2-6170e98a8796",
+            "df1bf1b4-67fa-43c5-b589-c92c8c05b835",
+            "0855c796-2943-450c-809d-2c220242e17f",
+            "3438adec-bc7b-4131-b496-5b162cd41df9"
+          ],
+          "hit": true,
+          "gold_rank": 1
+        },
+        "hybrid_rerank": {
+          "top5_parent_ids": [
+            "3f4fe6f0-bda6-4e6c-9258-785e39e0ebb5",
+            "0855c796-2943-450c-809d-2c220242e17f",
+            "4d36b333-58bb-430e-bdad-8214b9947d54",
+            "0530feee-b270-47c2-b1f2-6170e98a8796",
+            "29ccfc82-e100-4a62-b207-5fd9f70fad1c"
+          ],
+          "hit": true,
+          "gold_rank": 1
+        }
+      }
+    },
+    {
+      "id": "Q018",
+      "product_id": 4,
+      "question": "一般住院、轻中症住院和外购药械这几项责任，免赔额是各自单独计算还是共用？",
+      "gold_section_path": [
+        "复星联合优选二号长期住院医疗保险（费率可调）（互联网）条款",
+        "2 提供的保障",
+        "2.6 免赔额"
+      ],
+      "gold_parent_id": "cd9826a1-6bb7-4529-b6fe-4d1c55b64d73",
+      "methods": {
+        "dense": {
+          "top5_parent_ids": [
+            "cd9826a1-6bb7-4529-b6fe-4d1c55b64d73",
+            "cd9826a1-6bb7-4529-b6fe-4d1c55b64d73",
+            "cd9826a1-6bb7-4529-b6fe-4d1c55b64d73",
+            "07fec8e2-d511-4848-b78a-e8f6d01b2479",
+            "cd9826a1-6bb7-4529-b6fe-4d1c55b64d73"
+          ],
+          "hit": true,
+          "gold_rank": 1
+        },
+        "hybrid_rrf": {
+          "top5_parent_ids": [
+            "cd9826a1-6bb7-4529-b6fe-4d1c55b64d73",
+            "cd9826a1-6bb7-4529-b6fe-4d1c55b64d73",
+            "07fec8e2-d511-4848-b78a-e8f6d01b2479",
+            "cd9826a1-6bb7-4529-b6fe-4d1c55b64d73",
+            "cd9826a1-6bb7-4529-b6fe-4d1c55b64d73"
+          ],
+          "hit": true,
+          "gold_rank": 1
+        },
+        "hybrid_rerank": {
+          "top5_parent_ids": [
+            "cd9826a1-6bb7-4529-b6fe-4d1c55b64d73",
+            "07fec8e2-d511-4848-b78a-e8f6d01b2479",
+            "b46b6c9f-73fb-4c5e-9049-97f8bdc4d0e8",
+            "cd9826a1-6bb7-4529-b6fe-4d1c55b64d73",
+            "ce089167-6f02-45d1-81f3-b350c75501f2"
+          ],
+          "hit": true,
+          "gold_rank": 1
+        }
+      }
+    },
+    {
+      "id": "Q019",
+      "product_id": 4,
+      "question": "续保时如果一直没理赔，免赔额会怎么变化？最多能降多少？",
+      "gold_section_path": [
+        "复星联合优选二号长期住院医疗保险（费率可调）（互联网）条款",
+        "2 提供的保障",
+        "2.6 免赔额"
+      ],
+      "gold_parent_id": "cd9826a1-6bb7-4529-b6fe-4d1c55b64d73",
+      "methods": {
+        "dense": {
+          "top5_parent_ids": [
+            "cd9826a1-6bb7-4529-b6fe-4d1c55b64d73",
+            "cd9826a1-6bb7-4529-b6fe-4d1c55b64d73",
+            "cd9826a1-6bb7-4529-b6fe-4d1c55b64d73",
+            "cd9826a1-6bb7-4529-b6fe-4d1c55b64d73",
+            "cd9826a1-6bb7-4529-b6fe-4d1c55b64d73"
+          ],
+          "hit": true,
+          "gold_rank": 1
+        },
+        "hybrid_rrf": {
+          "top5_parent_ids": [
+            "cd9826a1-6bb7-4529-b6fe-4d1c55b64d73",
+            "cd9826a1-6bb7-4529-b6fe-4d1c55b64d73",
+            "cd9826a1-6bb7-4529-b6fe-4d1c55b64d73",
+            "cd9826a1-6bb7-4529-b6fe-4d1c55b64d73",
+            "cd9826a1-6bb7-4529-b6fe-4d1c55b64d73"
+          ],
+          "hit": true,
+          "gold_rank": 1
+        },
+        "hybrid_rerank": {
+          "top5_parent_ids": [
+            "cd9826a1-6bb7-4529-b6fe-4d1c55b64d73",
+            "cd9826a1-6bb7-4529-b6fe-4d1c55b64d73",
+            "cd9826a1-6bb7-4529-b6fe-4d1c55b64d73",
+            "c93fa543-88c5-421b-b855-ca8925fd0c53",
+            "cd9826a1-6bb7-4529-b6fe-4d1c55b64d73"
+          ],
+          "hit": true,
+          "gold_rank": 1
+        }
+      }
+    },
+    {
+      "id": "Q020",
+      "product_id": 4,
+      "question": "保证续保期间累计赔付达到总赔付限额后，合同会怎样？",
+      "gold_section_path": [
+        "复星联合优选二号长期住院医疗保险（费率可调）（互联网）条款",
+        "2 提供的保障",
+        "2.4 保险金赔付限额",
+        "（三）保证续保期间内总赔付限额"
+      ],
+      "gold_parent_id": "179d2f7e-d468-46ea-b0b3-d8b64f1d7a22",
+      "methods": {
+        "dense": {
+          "top5_parent_ids": [
+            "179d2f7e-d468-46ea-b0b3-d8b64f1d7a22",
+            "7f724fa2-2e8c-4644-b887-4691a0b0cac6",
+            "33c74bd7-e6a9-4823-abb8-7d53a1380624",
+            "1304fc4f-37f2-4392-b567-747c25715c1e",
+            "1304fc4f-37f2-4392-b567-747c25715c1e"
+          ],
+          "hit": true,
+          "gold_rank": 1
+        },
+        "hybrid_rrf": {
+          "top5_parent_ids": [
+            "179d2f7e-d468-46ea-b0b3-d8b64f1d7a22",
+            "1304fc4f-37f2-4392-b567-747c25715c1e",
+            "7f724fa2-2e8c-4644-b887-4691a0b0cac6",
+            "33c74bd7-e6a9-4823-abb8-7d53a1380624",
+            "c93fa543-88c5-421b-b855-ca8925fd0c53"
+          ],
+          "hit": true,
+          "gold_rank": 1
+        },
+        "hybrid_rerank": {
+          "top5_parent_ids": [
+            "179d2f7e-d468-46ea-b0b3-d8b64f1d7a22",
+            "1304fc4f-37f2-4392-b567-747c25715c1e",
+            "c93fa543-88c5-421b-b855-ca8925fd0c53",
+            "33c74bd7-e6a9-4823-abb8-7d53a1380624",
+            "7f724fa2-2e8c-4644-b887-4691a0b0cac6"
+          ],
+          "hit": true,
+          "gold_rank": 1
+        }
+      }
+    },
+    {
+      "id": "Q021",
+      "product_id": 6,
+      "question": "众安尊享e生2026版第一次投保，被保险人的年龄范围是多少？",
+      "gold_section_path": [
+        "众安在线财产保险股份有限公司个人医疗保险条款（互联网 2025版）",
+        "第一部分 总则",
+        "第四条 被保险人"
+      ],
+      "gold_parent_id": "ace87466-9d7e-424e-8bbc-414aa4aca43b",
+      "methods": {
+        "dense": {
+          "top5_parent_ids": [
+            "ace87466-9d7e-424e-8bbc-414aa4aca43b",
+            "ed150557-e448-4cbf-965d-30023044ae95",
+            "d2035751-3d95-4ab2-92a5-b517c2a8420c",
+            "1754ccad-1545-4e85-9098-890d9e70a804",
+            "6a134d5b-ec89-4b30-88fd-302c161b1c21"
+          ],
+          "hit": true,
+          "gold_rank": 1
+        },
+        "hybrid_rrf": {
+          "top5_parent_ids": [
+            "ace87466-9d7e-424e-8bbc-414aa4aca43b",
+            "ed150557-e448-4cbf-965d-30023044ae95",
+            "d2035751-3d95-4ab2-92a5-b517c2a8420c",
+            "3ef83394-449e-4f92-9614-1bd1bab5f628",
+            "2225f5f1-3086-4aa5-8b54-a7570cce4523"
+          ],
+          "hit": true,
+          "gold_rank": 1
+        },
+        "hybrid_rerank": {
+          "top5_parent_ids": [
+            "ace87466-9d7e-424e-8bbc-414aa4aca43b",
+            "ed150557-e448-4cbf-965d-30023044ae95",
+            "d2035751-3d95-4ab2-92a5-b517c2a8420c",
+            "ec9e635b-f01f-417e-b510-d5b288321f60",
+            "3ef83394-449e-4f92-9614-1bd1bab5f628"
+          ],
+          "hit": true,
+          "gold_rank": 1
+        }
+      }
+    },
+    {
+      "id": "Q022",
+      "product_id": 6,
+      "question": "如果以有医保身份投保，但实际就医没用医保结算，赔付比例会怎么处理？",
+      "gold_section_path": [
+        "众安在线财产保险股份有限公司个人医疗保险条款（互联网 2025版）",
+        "第二部分 保障内容",
+        "第七条 保险金额、费用补偿、免赔额、给付比例",
+        "（四）未获得基本医疗保险或公费医疗补偿的赔付"
+      ],
+      "gold_parent_id": "11478b8a-9fd6-4e8e-9977-015baeb4874e",
+      "methods": {
+        "dense": {
+          "top5_parent_ids": [
+            "11478b8a-9fd6-4e8e-9977-015baeb4874e",
+            "e98bc8c3-21c7-4617-81c8-850174bd863d",
+            "6a134d5b-ec89-4b30-88fd-302c161b1c21",
+            "2225f5f1-3086-4aa5-8b54-a7570cce4523",
+            "2225f5f1-3086-4aa5-8b54-a7570cce4523"
+          ],
+          "hit": true,
+          "gold_rank": 1
+        },
+        "hybrid_rrf": {
+          "top5_parent_ids": [
+            "11478b8a-9fd6-4e8e-9977-015baeb4874e",
+            "e98bc8c3-21c7-4617-81c8-850174bd863d",
+            "2225f5f1-3086-4aa5-8b54-a7570cce4523",
+            "2225f5f1-3086-4aa5-8b54-a7570cce4523",
+            "7aaaa90c-1b1d-4835-9626-13273bc6056d"
+          ],
+          "hit": true,
+          "gold_rank": 1
+        },
+        "hybrid_rerank": {
+          "top5_parent_ids": [
+            "11478b8a-9fd6-4e8e-9977-015baeb4874e",
+            "2225f5f1-3086-4aa5-8b54-a7570cce4523",
+            "e98bc8c3-21c7-4617-81c8-850174bd863d",
+            "0bf4091c-9c4b-43c8-960b-bba4e405e03a",
+            "2225f5f1-3086-4aa5-8b54-a7570cce4523"
+          ],
+          "hit": true,
+          "gold_rank": 1
+        }
+      }
+    },
+    {
+      "id": "Q023",
+      "product_id": 6,
+      "question": "这款百万医疗险的免赔额怎么抵扣？医保统筹报销的钱能用来抵免赔额吗？",
+      "gold_section_path": [
+        "众安在线财产保险股份有限公司个人医疗保险条款（互联网 2025版）",
+        "第二部分 保障内容",
+        "第七条 保险金额、费用补偿、免赔额、给付比例",
+        "（三）免赔额"
+      ],
+      "gold_parent_id": "2225f5f1-3086-4aa5-8b54-a7570cce4523",
+      "methods": {
+        "dense": {
+          "top5_parent_ids": [
+            "2225f5f1-3086-4aa5-8b54-a7570cce4523",
+            "2225f5f1-3086-4aa5-8b54-a7570cce4523",
+            "e98bc8c3-21c7-4617-81c8-850174bd863d",
+            "11478b8a-9fd6-4e8e-9977-015baeb4874e",
+            "7aaaa90c-1b1d-4835-9626-13273bc6056d"
+          ],
+          "hit": true,
+          "gold_rank": 1
+        },
+        "hybrid_rrf": {
+          "top5_parent_ids": [
+            "2225f5f1-3086-4aa5-8b54-a7570cce4523",
+            "2225f5f1-3086-4aa5-8b54-a7570cce4523",
+            "11478b8a-9fd6-4e8e-9977-015baeb4874e",
+            "7aaaa90c-1b1d-4835-9626-13273bc6056d",
+            "e98bc8c3-21c7-4617-81c8-850174bd863d"
+          ],
+          "hit": true,
+          "gold_rank": 1
+        },
+        "hybrid_rerank": {
+          "top5_parent_ids": [
+            "2225f5f1-3086-4aa5-8b54-a7570cce4523",
+            "2225f5f1-3086-4aa5-8b54-a7570cce4523",
+            "eb55809f-1fb8-4b2d-8075-c269459a84b1",
+            "7aaaa90c-1b1d-4835-9626-13273bc6056d",
+            "dbd85aea-c7a8-4ec1-b7a3-92a3d4698c7c"
+          ],
+          "hit": true,
+          "gold_rank": 1
+        }
+      }
+    },
+    {
+      "id": "Q024",
+      "product_id": 6,
+      "question": "这款产品保证续保吗？保险期间是多久？",
+      "gold_section_path": [
+        "众安在线财产保险股份有限公司个人医疗保险条款（互联网 2025版）",
+        "第二部分 保障内容",
+        "第十条 保险期间与不保证续保"
+      ],
+      "gold_parent_id": "1754ccad-1545-4e85-9098-890d9e70a804",
+      "methods": {
+        "dense": {
+          "top5_parent_ids": [
+            "1754ccad-1545-4e85-9098-890d9e70a804",
+            "fce0daaf-f954-4c49-9bc4-1b72103a1fef",
+            "5e577a71-8f33-4eba-90c4-82e2088d1769",
+            "fce0daaf-f954-4c49-9bc4-1b72103a1fef",
+            "7597704f-c5ae-4b17-b182-a8847bf95c40"
+          ],
+          "hit": true,
+          "gold_rank": 1
+        },
+        "hybrid_rrf": {
+          "top5_parent_ids": [
+            "1754ccad-1545-4e85-9098-890d9e70a804",
+            "ace87466-9d7e-424e-8bbc-414aa4aca43b",
+            "fce0daaf-f954-4c49-9bc4-1b72103a1fef",
+            "2225f5f1-3086-4aa5-8b54-a7570cce4523",
+            "5e577a71-8f33-4eba-90c4-82e2088d1769"
+          ],
+          "hit": true,
+          "gold_rank": 1
+        },
+        "hybrid_rerank": {
+          "top5_parent_ids": [
+            "1754ccad-1545-4e85-9098-890d9e70a804",
+            "ace87466-9d7e-424e-8bbc-414aa4aca43b",
+            "2c4bebf9-c1df-480e-b809-dbac9af17c3b",
+            "eb55809f-1fb8-4b2d-8075-c269459a84b1",
+            "54ba19fc-3262-49c8-8742-cdcc3072044f"
+          ],
+          "hit": true,
+          "gold_rank": 1
+        }
+      }
+    },
+    {
+      "id": "Q025",
+      "product_id": 6,
+      "question": "这款产品投保后的犹豫期是多少天？",
+      "gold_section_path": [
+        "众安在线财产保险股份有限公司个人医疗保险条款（互联网 2025版）",
+        "第二部分 保障内容",
+        "第八条 犹豫期"
+      ],
+      "gold_parent_id": "5e577a71-8f33-4eba-90c4-82e2088d1769",
+      "methods": {
+        "dense": {
+          "top5_parent_ids": [
+            "5e577a71-8f33-4eba-90c4-82e2088d1769",
+            "1754ccad-1545-4e85-9098-890d9e70a804",
+            "7597704f-c5ae-4b17-b182-a8847bf95c40",
+            "fce0daaf-f954-4c49-9bc4-1b72103a1fef",
+            "fce0daaf-f954-4c49-9bc4-1b72103a1fef"
+          ],
+          "hit": true,
+          "gold_rank": 1
+        },
+        "hybrid_rrf": {
+          "top5_parent_ids": [
+            "5e577a71-8f33-4eba-90c4-82e2088d1769",
+            "1754ccad-1545-4e85-9098-890d9e70a804",
+            "fce0daaf-f954-4c49-9bc4-1b72103a1fef",
+            "ace87466-9d7e-424e-8bbc-414aa4aca43b",
+            "7597704f-c5ae-4b17-b182-a8847bf95c40"
+          ],
+          "hit": true,
+          "gold_rank": 1
+        },
+        "hybrid_rerank": {
+          "top5_parent_ids": [
+            "5e577a71-8f33-4eba-90c4-82e2088d1769",
+            "ace87466-9d7e-424e-8bbc-414aa4aca43b",
+            "fce0daaf-f954-4c49-9bc4-1b72103a1fef",
+            "1754ccad-1545-4e85-9098-890d9e70a804",
+            "ce9308a7-963d-499e-9693-cc52f54b0e68"
+          ],
+          "hit": true,
+          "gold_rank": 1
+        }
+      }
+    },
+    {
+      "id": "Q026",
+      "product_id": 7,
+      "question": "福满佳C款（悦享版）接受多大年龄的人投保？",
+      "gold_section_path": [
+        "中英人寿福满佳 C款（悦享版）终身寿险（分红型）",
+        "第 1 章 您与我们的保险合同",
+        "1.2 投保范围"
+      ],
+      "gold_parent_id": "e1fe1bf7-caca-401f-81f4-9dd55db9a50f",
+      "methods": {
+        "dense": {
+          "top5_parent_ids": [
+            "e1fe1bf7-caca-401f-81f4-9dd55db9a50f",
+            "1378b133-2805-41e8-b6e7-7582d7bd1d7a",
+            "8454e2a5-6185-436a-bc0d-5b6902b6b1b0",
+            "8454e2a5-6185-436a-bc0d-5b6902b6b1b0",
+            "ff587a89-4a49-4b61-9d87-0eb3329df47b"
+          ],
+          "hit": true,
+          "gold_rank": 1
+        },
+        "hybrid_rrf": {
+          "top5_parent_ids": [
+            "e1fe1bf7-caca-401f-81f4-9dd55db9a50f",
+            "1378b133-2805-41e8-b6e7-7582d7bd1d7a",
+            "6a219f4c-dc1a-4df8-9d57-8b3b723dc3cd",
+            "13b00bbd-79da-40b7-9cad-0674aaad8a9e",
+            "9cc5cc2e-3342-47e6-b789-808e2b4fd778"
+          ],
+          "hit": true,
+          "gold_rank": 1
+        },
+        "hybrid_rerank": {
+          "top5_parent_ids": [
+            "e1fe1bf7-caca-401f-81f4-9dd55db9a50f",
+            "98e1bd01-b73c-49f0-82a1-1b26e90accd8",
+            "8454e2a5-6185-436a-bc0d-5b6902b6b1b0",
+            "8454e2a5-6185-436a-bc0d-5b6902b6b1b0",
+            "1378b133-2805-41e8-b6e7-7582d7bd1d7a"
+          ],
+          "hit": true,
+          "gold_rank": 1
+        }
+      }
+    },
+    {
+      "id": "Q027",
+      "product_id": 7,
+      "question": "投保后犹豫期多少天？退保能退多少？",
+      "gold_section_path": [
+        "中英人寿福满佳 C款（悦享版）终身寿险（分红型）",
+        "第 1 章 您与我们的保险合同",
+        "1.10 犹豫期"
+      ],
+      "gold_parent_id": "39416203-7172-4b93-8b5a-0951521ee42f",
+      "methods": {
+        "dense": {
+          "top5_parent_ids": [
+            "39416203-7172-4b93-8b5a-0951521ee42f",
+            "66bef38c-3da1-4b07-91aa-7a9f6c4db648",
+            "f8260db7-e3c0-459c-9712-a599a0e981a9",
+            "97f1bcf9-6058-4b59-b623-d6e9c4185089",
+            "72b12199-5df1-4f93-b0be-0fe8f2708de1"
+          ],
+          "hit": true,
+          "gold_rank": 1
+        },
+        "hybrid_rrf": {
+          "top5_parent_ids": [
+            "39416203-7172-4b93-8b5a-0951521ee42f",
+            "66bef38c-3da1-4b07-91aa-7a9f6c4db648",
+            "9a28a1aa-b1c0-442a-8b39-b539d0711a52",
+            "e7fa461e-211a-44eb-be87-fe143eb7aa6d",
+            "72b12199-5df1-4f93-b0be-0fe8f2708de1"
+          ],
+          "hit": true,
+          "gold_rank": 1
+        },
+        "hybrid_rerank": {
+          "top5_parent_ids": [
+            "39416203-7172-4b93-8b5a-0951521ee42f",
+            "66bef38c-3da1-4b07-91aa-7a9f6c4db648",
+            "72b12199-5df1-4f93-b0be-0fe8f2708de1",
+            "3222f3c6-8dfa-43d8-a63a-c4c3a8635f5b",
+            "8ee4235b-e664-4eb3-a32e-a3c53579f3bf"
+          ],
+          "hit": true,
+          "gold_rank": 1
+        }
+      }
+    },
+    {
+      "id": "Q028",
+      "product_id": 7,
+      "question": "如果被保险人在18岁前身故，身故保险金怎么算？",
+      "gold_section_path": [
+        "中英人寿福满佳 C款（悦享版）终身寿险（分红型）",
+        "第 2 章 保障范围",
+        "2.1 保险责任",
+        "1. 身故保险金"
+      ],
+      "gold_parent_id": "8454e2a5-6185-436a-bc0d-5b6902b6b1b0",
+      "methods": {
+        "dense": {
+          "top5_parent_ids": [
+            "8454e2a5-6185-436a-bc0d-5b6902b6b1b0",
+            "98e1bd01-b73c-49f0-82a1-1b26e90accd8",
+            "8454e2a5-6185-436a-bc0d-5b6902b6b1b0",
+            "3b4b7257-932b-4620-8d24-24b24df6a711",
+            "9a28a1aa-b1c0-442a-8b39-b539d0711a52"
+          ],
+          "hit": true,
+          "gold_rank": 1
+        },
+        "hybrid_rrf": {
+          "top5_parent_ids": [
+            "8454e2a5-6185-436a-bc0d-5b6902b6b1b0",
+            "8454e2a5-6185-436a-bc0d-5b6902b6b1b0",
+            "3b4b7257-932b-4620-8d24-24b24df6a711",
+            "9a28a1aa-b1c0-442a-8b39-b539d0711a52",
+            "98e1bd01-b73c-49f0-82a1-1b26e90accd8"
+          ],
+          "hit": true,
+          "gold_rank": 1
+        },
+        "hybrid_rerank": {
+          "top5_parent_ids": [
+            "8454e2a5-6185-436a-bc0d-5b6902b6b1b0",
+            "8454e2a5-6185-436a-bc0d-5b6902b6b1b0",
+            "3b4b7257-932b-4620-8d24-24b24df6a711",
+            "98e1bd01-b73c-49f0-82a1-1b26e90accd8",
+            "3b4b7257-932b-4620-8d24-24b24df6a711"
+          ],
+          "hit": true,
+          "gold_rank": 1
+        }
+      }
+    },
+    {
+      "id": "Q029",
+      "product_id": 7,
+      "question": "因重大自然灾害意外身故，除身故保险金外还能额外赔多少？有什么限制？",
+      "gold_section_path": [
+        "中英人寿福满佳 C款（悦享版）终身寿险（分红型）",
+        "第 2 章 保障范围",
+        "2.1 保险责任",
+        "2. 重大自然灾害意外身故保险金"
+      ],
+      "gold_parent_id": "3222f3c6-8dfa-43d8-a63a-c4c3a8635f5b",
+      "methods": {
+        "dense": {
+          "top5_parent_ids": [
+            "3222f3c6-8dfa-43d8-a63a-c4c3a8635f5b",
+            "6f162d08-2212-466a-ad0b-37d87baa3df7",
+            "beddece6-972d-4709-b1c5-3ae9bd8d3cc8",
+            "a894f785-322f-43db-b183-79ffed3d9900",
+            "9a28a1aa-b1c0-442a-8b39-b539d0711a52"
+          ],
+          "hit": true,
+          "gold_rank": 1
+        },
+        "hybrid_rrf": {
+          "top5_parent_ids": [
+            "3222f3c6-8dfa-43d8-a63a-c4c3a8635f5b",
+            "beddece6-972d-4709-b1c5-3ae9bd8d3cc8",
+            "6f162d08-2212-466a-ad0b-37d87baa3df7",
+            "9a28a1aa-b1c0-442a-8b39-b539d0711a52",
+            "387ef7d2-2e9e-4ef2-a072-370906e4a1a7"
+          ],
+          "hit": true,
+          "gold_rank": 1
+        },
+        "hybrid_rerank": {
+          "top5_parent_ids": [
+            "3222f3c6-8dfa-43d8-a63a-c4c3a8635f5b",
+            "6f162d08-2212-466a-ad0b-37d87baa3df7",
+            "beddece6-972d-4709-b1c5-3ae9bd8d3cc8",
+            "8454e2a5-6185-436a-bc0d-5b6902b6b1b0",
+            "8454e2a5-6185-436a-bc0d-5b6902b6b1b0"
+          ],
+          "hit": true,
+          "gold_rank": 1
+        }
+      }
+    },
+    {
+      "id": "Q030",
+      "product_id": 7,
+      "question": "福满佳C款的分红可以选择哪些领取方式？",
+      "gold_section_path": [
+        "中英人寿福满佳 C款（悦享版）终身寿险（分红型）",
+        "第 3 章 红利",
+        "3.2 红利的领取方式"
+      ],
+      "gold_parent_id": "3b4b7257-932b-4620-8d24-24b24df6a711",
+      "methods": {
+        "dense": {
+          "top5_parent_ids": [
+            "3b4b7257-932b-4620-8d24-24b24df6a711",
+            "3b4b7257-932b-4620-8d24-24b24df6a711",
+            "b079b119-1c79-4303-9bd0-a38e4ead2004",
+            "a5f489db-51d5-42af-b9d0-67904547e444",
+            "3b4b7257-932b-4620-8d24-24b24df6a711"
+          ],
+          "hit": true,
+          "gold_rank": 1
+        },
+        "hybrid_rrf": {
+          "top5_parent_ids": [
+            "3b4b7257-932b-4620-8d24-24b24df6a711",
+            "b079b119-1c79-4303-9bd0-a38e4ead2004",
+            "3b4b7257-932b-4620-8d24-24b24df6a711",
+            "1fa938e1-ae3b-4d0e-a42f-c16b9b1cdde5",
+            "a5f489db-51d5-42af-b9d0-67904547e444"
+          ],
+          "hit": true,
+          "gold_rank": 1
+        },
+        "hybrid_rerank": {
+          "top5_parent_ids": [
+            "3b4b7257-932b-4620-8d24-24b24df6a711",
+            "3b4b7257-932b-4620-8d24-24b24df6a711",
+            "3b4b7257-932b-4620-8d24-24b24df6a711",
+            "b079b119-1c79-4303-9bd0-a38e4ead2004",
+            "1fa938e1-ae3b-4d0e-a42f-c16b9b1cdde5"
+          ],
+          "hit": true,
+          "gold_rank": 1
+        }
+      }
+    },
+    {
+      "id": "Q031",
+      "product_id": 8,
+      "question": "太保福有余2025的投保年龄范围是多少？",
+      "gold_section_path": [
+        "太保福有余（2025）终身寿险（分红型）条款",
+        "1. 您与我们订立的合同",
+        "1.3 投保范围"
+      ],
+      "gold_parent_id": "7063f07a-2506-4535-8d36-6fb377ce6605",
+      "methods": {
+        "dense": {
+          "top5_parent_ids": [
+            "7063f07a-2506-4535-8d36-6fb377ce6605",
+            "d2dfb48a-2cea-4f89-ab5c-c93bd4510a75",
+            "857c5f25-29ee-4033-b9d4-05dced404595",
+            "92f2e4d5-3dd6-4da2-ad89-c69f41907fbc",
+            "f442a0f6-e5d6-41e2-9644-c79d41f119e2"
+          ],
+          "hit": true,
+          "gold_rank": 1
+        },
+        "hybrid_rrf": {
+          "top5_parent_ids": [
+            "7063f07a-2506-4535-8d36-6fb377ce6605",
+            "92f2e4d5-3dd6-4da2-ad89-c69f41907fbc",
+            "d2dfb48a-2cea-4f89-ab5c-c93bd4510a75",
+            "f442a0f6-e5d6-41e2-9644-c79d41f119e2",
+            "c19287a5-eac0-4838-875a-5c63e308e3a0"
+          ],
+          "hit": true,
+          "gold_rank": 1
+        },
+        "hybrid_rerank": {
+          "top5_parent_ids": [
+            "7063f07a-2506-4535-8d36-6fb377ce6605",
+            "92f2e4d5-3dd6-4da2-ad89-c69f41907fbc",
+            "d2dfb48a-2cea-4f89-ab5c-c93bd4510a75",
+            "857c5f25-29ee-4033-b9d4-05dced404595",
+            "857c5f25-29ee-4033-b9d4-05dced404595"
+          ],
+          "hit": true,
+          "gold_rank": 1
+        }
+      }
+    },
+    {
+      "id": "Q032",
+      "product_id": 8,
+      "question": "签收后多少天是犹豫期？退保时能全退吗？",
+      "gold_section_path": [
+        "太保福有余（2025）终身寿险（分红型）条款",
+        "1. 您与我们订立的合同",
+        "1.4 犹豫期"
+      ],
+      "gold_parent_id": "698a98f9-4a6b-4597-9208-875baea168e9",
+      "methods": {
+        "dense": {
+          "top5_parent_ids": [
+            "698a98f9-4a6b-4597-9208-875baea168e9",
+            "af0e65a7-e324-41b4-8f77-c291498d9c9d",
+            "56062337-868c-41a9-a15f-05a36150cda0",
+            "c73aa257-c5b4-4aa9-8ff6-da7017b6d767",
+            "1bdaa780-75c2-4593-930e-0ac658816963"
+          ],
+          "hit": true,
+          "gold_rank": 1
+        },
+        "hybrid_rrf": {
+          "top5_parent_ids": [
+            "698a98f9-4a6b-4597-9208-875baea168e9",
+            "56062337-868c-41a9-a15f-05a36150cda0",
+            "c19287a5-eac0-4838-875a-5c63e308e3a0",
+            "1bdaa780-75c2-4593-930e-0ac658816963",
+            "915bc5d7-b42f-41e1-88ed-7aa801db7053"
+          ],
+          "hit": true,
+          "gold_rank": 1
+        },
+        "hybrid_rerank": {
+          "top5_parent_ids": [
+            "698a98f9-4a6b-4597-9208-875baea168e9",
+            "56062337-868c-41a9-a15f-05a36150cda0",
+            "851bd5a6-0e2d-45a7-85c2-796b5d6d43fc",
+            "c19287a5-eac0-4838-875a-5c63e308e3a0",
+            "ceebe6e4-06dd-4501-868b-a11fb6db4e17"
+          ],
+          "hit": true,
+          "gold_rank": 1
+        }
+      }
+    },
+    {
+      "id": "Q033",
+      "product_id": 8,
+      "question": "合同生效后90日内因非意外原因身故或全残，怎么赔？",
+      "gold_section_path": [
+        "太保福有余（2025）终身寿险（分红型）条款",
+        "2. 我们提供的保障",
+        "2.5 保险责任"
+      ],
+      "gold_parent_id": "857c5f25-29ee-4033-b9d4-05dced404595",
+      "methods": {
+        "dense": {
+          "top5_parent_ids": [
+            "857c5f25-29ee-4033-b9d4-05dced404595",
+            "857c5f25-29ee-4033-b9d4-05dced404595",
+            "b06e3d8b-cba9-4fdb-9494-31f89fefbbfa",
+            "3a1d3d82-d517-4a8c-b99e-e0643056a062",
+            "6fd24888-83ae-4baa-97df-3f1250e60a4a"
+          ],
+          "hit": true,
+          "gold_rank": 1
+        },
+        "hybrid_rrf": {
+          "top5_parent_ids": [
+            "857c5f25-29ee-4033-b9d4-05dced404595",
+            "857c5f25-29ee-4033-b9d4-05dced404595",
+            "6fd24888-83ae-4baa-97df-3f1250e60a4a",
+            "3a1d3d82-d517-4a8c-b99e-e0643056a062",
+            "7c967ab2-97e0-4ffa-8af2-e496440d0f06"
+          ],
+          "hit": true,
+          "gold_rank": 1
+        },
+        "hybrid_rerank": {
+          "top5_parent_ids": [
+            "857c5f25-29ee-4033-b9d4-05dced404595",
+            "857c5f25-29ee-4033-b9d4-05dced404595",
+            "3a1d3d82-d517-4a8c-b99e-e0643056a062",
+            "6fd24888-83ae-4baa-97df-3f1250e60a4a",
+            "b06e3d8b-cba9-4fdb-9494-31f89fefbbfa"
+          ],
+          "hit": true,
+          "gold_rank": 1
+        }
+      }
+    },
+    {
+      "id": "Q034",
+      "product_id": 8,
+      "question": "这款分红险的红利领取方式有哪些？",
+      "gold_section_path": [
+        "太保福有余（2025）终身寿险（分红型）条款",
+        "3. 保单红利",
+        "3.2 保单红利的领取"
+      ],
+      "gold_parent_id": "7c967ab2-97e0-4ffa-8af2-e496440d0f06",
+      "methods": {
+        "dense": {
+          "top5_parent_ids": [
+            "7c967ab2-97e0-4ffa-8af2-e496440d0f06",
+            "7c967ab2-97e0-4ffa-8af2-e496440d0f06",
+            "128e4580-f0af-4357-a131-bb39f46ca672",
+            "7c967ab2-97e0-4ffa-8af2-e496440d0f06",
+            "3d8ab81a-72b8-4656-9e70-53f4477aa2d4"
+          ],
+          "hit": true,
+          "gold_rank": 1
+        },
+        "hybrid_rrf": {
+          "top5_parent_ids": [
+            "7c967ab2-97e0-4ffa-8af2-e496440d0f06",
+            "7c967ab2-97e0-4ffa-8af2-e496440d0f06",
+            "7c967ab2-97e0-4ffa-8af2-e496440d0f06",
+            "128e4580-f0af-4357-a131-bb39f46ca672",
+            "9cc4b507-fd8b-420b-b265-bb2efec822cc"
+          ],
+          "hit": true,
+          "gold_rank": 1
+        },
+        "hybrid_rerank": {
+          "top5_parent_ids": [
+            "7c967ab2-97e0-4ffa-8af2-e496440d0f06",
+            "7c967ab2-97e0-4ffa-8af2-e496440d0f06",
+            "7c967ab2-97e0-4ffa-8af2-e496440d0f06",
+            "128e4580-f0af-4357-a131-bb39f46ca672",
+            "3d8ab81a-72b8-4656-9e70-53f4477aa2d4"
+          ],
+          "hit": true,
+          "gold_rank": 1
+        }
+      }
+    },
+    {
+      "id": "Q035",
+      "product_id": 8,
+      "question": "太保福有余2025的保单贷款最多能贷多少？期限多久？",
+      "gold_section_path": [
+        "太保福有余（2025）终身寿险（分红型）条款",
+        "6. 现金价值权益",
+        "6.2 保单贷款"
+      ],
+      "gold_parent_id": "851bd5a6-0e2d-45a7-85c2-796b5d6d43fc",
+      "methods": {
+        "dense": {
+          "top5_parent_ids": [
+            "851bd5a6-0e2d-45a7-85c2-796b5d6d43fc",
+            "d2554c88-5616-4664-800b-22721d1c7267",
+            "f442a0f6-e5d6-41e2-9644-c79d41f119e2",
+            "889e0bca-cad1-4287-b9f6-29bc9c21e30b",
+            "a5c3f9e1-227b-4f97-b6f2-f164b2c6b1a0"
+          ],
+          "hit": true,
+          "gold_rank": 1
+        },
+        "hybrid_rrf": {
+          "top5_parent_ids": [
+            "851bd5a6-0e2d-45a7-85c2-796b5d6d43fc",
+            "f442a0f6-e5d6-41e2-9644-c79d41f119e2",
+            "d2554c88-5616-4664-800b-22721d1c7267",
+            "cd37b505-a136-4820-a8e3-85501cf04176",
+            "25121418-b119-49fe-8797-602953d6a87d"
+          ],
+          "hit": true,
+          "gold_rank": 1
+        },
+        "hybrid_rerank": {
+          "top5_parent_ids": [
+            "851bd5a6-0e2d-45a7-85c2-796b5d6d43fc",
+            "f442a0f6-e5d6-41e2-9644-c79d41f119e2",
+            "2e4c509b-8e0d-44ca-9e0f-4a0737c5198d",
+            "ceebe6e4-06dd-4501-868b-a11fb6db4e17",
+            "92f2e4d5-3dd6-4da2-ad89-c69f41907fbc"
+          ],
+          "hit": true,
+          "gold_rank": 1
+        }
+      }
+    },
+    {
+      "id": "Q036",
+      "product_id": 9,
+      "question": "新华E增福优享版的投保年龄范围是多少？",
+      "gold_section_path": [
+        "E增福优享版终身寿险（互联网）条款",
+        "第二条 投保范围"
+      ],
+      "gold_parent_id": "c7162efa-fab1-48b7-8e89-20283f120b1a",
+      "methods": {
+        "dense": {
+          "top5_parent_ids": [
+            "c7162efa-fab1-48b7-8e89-20283f120b1a",
+            "88c45e4a-b215-4c3c-ad58-ca7d489f0bed",
+            "4267a434-9606-4c99-8b9a-c26513877d65",
+            "4267a434-9606-4c99-8b9a-c26513877d65",
+            "f6aba894-5a92-4535-ba92-45aa2fc6bae8"
+          ],
+          "hit": true,
+          "gold_rank": 1
+        },
+        "hybrid_rrf": {
+          "top5_parent_ids": [
+            "88c45e4a-b215-4c3c-ad58-ca7d489f0bed",
+            "c7162efa-fab1-48b7-8e89-20283f120b1a",
+            "fb7a47b9-9f0b-4ebc-93f8-b1fc610390ba",
+            "f6aba894-5a92-4535-ba92-45aa2fc6bae8",
+            "a050d0af-6788-4bd1-8dd6-c33fd3ff4814"
+          ],
+          "hit": true,
+          "gold_rank": 2
+        },
+        "hybrid_rerank": {
+          "top5_parent_ids": [
+            "c7162efa-fab1-48b7-8e89-20283f120b1a",
+            "cad530d2-3e33-4eb2-b6f9-d01c90d8abac",
+            "4267a434-9606-4c99-8b9a-c26513877d65",
+            "88c45e4a-b215-4c3c-ad58-ca7d489f0bed",
+            "a050d0af-6788-4bd1-8dd6-c33fd3ff4814"
+          ],
+          "hit": true,
+          "gold_rank": 1
+        }
+      }
+    },
+    {
+      "id": "Q037",
+      "product_id": 9,
+      "question": "合同生效180日内因疾病身故或身体全残，怎么赔？",
+      "gold_section_path": [
+        "E增福优享版终身寿险（互联网）条款",
+        "第五条 保险责任",
+        "身故或身体全残保险金"
+      ],
+      "gold_parent_id": "4267a434-9606-4c99-8b9a-c26513877d65",
+      "methods": {
+        "dense": {
+          "top5_parent_ids": [
+            "4267a434-9606-4c99-8b9a-c26513877d65",
+            "4267a434-9606-4c99-8b9a-c26513877d65",
+            "cad530d2-3e33-4eb2-b6f9-d01c90d8abac",
+            "a3979cde-ced5-4ad3-b325-844462094074",
+            "38000a22-b722-45d8-8920-dad3d2b04845"
+          ],
+          "hit": true,
+          "gold_rank": 1
+        },
+        "hybrid_rrf": {
+          "top5_parent_ids": [
+            "4267a434-9606-4c99-8b9a-c26513877d65",
+            "4267a434-9606-4c99-8b9a-c26513877d65",
+            "a3979cde-ced5-4ad3-b325-844462094074",
+            "cad530d2-3e33-4eb2-b6f9-d01c90d8abac",
+            "cad530d2-3e33-4eb2-b6f9-d01c90d8abac"
+          ],
+          "hit": true,
+          "gold_rank": 1
+        },
+        "hybrid_rerank": {
+          "top5_parent_ids": [
+            "4267a434-9606-4c99-8b9a-c26513877d65",
+            "a3979cde-ced5-4ad3-b325-844462094074",
+            "cad530d2-3e33-4eb2-b6f9-d01c90d8abac",
+            "4267a434-9606-4c99-8b9a-c26513877d65",
+            "cad530d2-3e33-4eb2-b6f9-d01c90d8abac"
+          ],
+          "hit": true,
+          "gold_rank": 1
+        }
+      }
+    },
+    {
+      "id": "Q038",
+      "product_id": 9,
+      "question": "忘记交保费，宽限期多少天？宽限期内出险赔吗？",
+      "gold_section_path": [
+        "E增福优享版终身寿险（互联网）条款",
+        "第九条 宽限期"
+      ],
+      "gold_parent_id": "20bc2591-3086-4f70-a18b-e99660a90197",
+      "methods": {
+        "dense": {
+          "top5_parent_ids": [
+            "20bc2591-3086-4f70-a18b-e99660a90197",
+            "65a8289a-60b0-4375-b093-7862a2888c0c",
+            "6b7aaf4f-4444-4384-8f64-c1824e767eb7",
+            "8a404c0f-468f-4ab4-8181-61a979b6f18e",
+            "b7cbd3fc-876c-4b2e-845a-e77588ce92e2"
+          ],
+          "hit": true,
+          "gold_rank": 1
+        },
+        "hybrid_rrf": {
+          "top5_parent_ids": [
+            "20bc2591-3086-4f70-a18b-e99660a90197",
+            "65a8289a-60b0-4375-b093-7862a2888c0c",
+            "cad530d2-3e33-4eb2-b6f9-d01c90d8abac",
+            "ca382405-aba7-4e0a-9a67-14cea493ea9e",
+            "6b7aaf4f-4444-4384-8f64-c1824e767eb7"
+          ],
+          "hit": true,
+          "gold_rank": 1
+        },
+        "hybrid_rerank": {
+          "top5_parent_ids": [
+            "20bc2591-3086-4f70-a18b-e99660a90197",
+            "b7cbd3fc-876c-4b2e-845a-e77588ce92e2",
+            "8a5d468a-1efe-44d1-aac2-8d8b70dcbf0b",
+            "4267a434-9606-4c99-8b9a-c26513877d65",
+            "ca382405-aba7-4e0a-9a67-14cea493ea9e"
+          ],
+          "hit": true,
+          "gold_rank": 1
+        }
+      }
+    },
+    {
+      "id": "Q039",
+      "product_id": 9,
+      "question": "每个保单年度最多可以减少多少基本保险金额？",
+      "gold_section_path": [
+        "E增福优享版终身寿险（互联网）条款",
+        "第十四条 减保"
+      ],
+      "gold_parent_id": "621f620b-1e42-4f74-9f37-3ab234bc8444",
+      "methods": {
+        "dense": {
+          "top5_parent_ids": [
+            "621f620b-1e42-4f74-9f37-3ab234bc8444",
+            "d3993046-6488-4248-b88a-9bd4033c98ab",
+            "27d850ef-bc0c-4544-b2f1-8dadddf5956f",
+            "6c3b46b8-c91a-4f53-8d90-9aa300d83d19",
+            "93ee4673-d5f3-43fe-b7b3-2d460e634b20"
+          ],
+          "hit": true,
+          "gold_rank": 1
+        },
+        "hybrid_rrf": {
+          "top5_parent_ids": [
+            "621f620b-1e42-4f74-9f37-3ab234bc8444",
+            "d3993046-6488-4248-b88a-9bd4033c98ab",
+            "6c3b46b8-c91a-4f53-8d90-9aa300d83d19",
+            "4267a434-9606-4c99-8b9a-c26513877d65",
+            "93ee4673-d5f3-43fe-b7b3-2d460e634b20"
+          ],
+          "hit": true,
+          "gold_rank": 1
+        },
+        "hybrid_rerank": {
+          "top5_parent_ids": [
+            "621f620b-1e42-4f74-9f37-3ab234bc8444",
+            "4267a434-9606-4c99-8b9a-c26513877d65",
+            "cad530d2-3e33-4eb2-b6f9-d01c90d8abac",
+            "6c3b46b8-c91a-4f53-8d90-9aa300d83d19",
+            "93ee4673-d5f3-43fe-b7b3-2d460e634b20"
+          ],
+          "hit": true,
+          "gold_rank": 1
+        }
+      }
+    },
+    {
+      "id": "Q040",
+      "product_id": 9,
+      "question": "新华E增福优享版的保单贷款最多能贷多少？最长多久？",
+      "gold_section_path": [
+        "E增福优享版终身寿险（互联网）条款",
+        "第十五条 保单贷款"
+      ],
+      "gold_parent_id": "dd5e9c41-fc6a-4c77-b89a-09084cbb1be6",
+      "methods": {
+        "dense": {
+          "top5_parent_ids": [
+            "dd5e9c41-fc6a-4c77-b89a-09084cbb1be6",
+            "621f620b-1e42-4f74-9f37-3ab234bc8444",
+            "6c3b46b8-c91a-4f53-8d90-9aa300d83d19",
+            "88c45e4a-b215-4c3c-ad58-ca7d489f0bed",
+            "4267a434-9606-4c99-8b9a-c26513877d65"
+          ],
+          "hit": true,
+          "gold_rank": 1
+        },
+        "hybrid_rrf": {
+          "top5_parent_ids": [
+            "dd5e9c41-fc6a-4c77-b89a-09084cbb1be6",
+            "88c45e4a-b215-4c3c-ad58-ca7d489f0bed",
+            "8a5d468a-1efe-44d1-aac2-8d8b70dcbf0b",
+            "f6aba894-5a92-4535-ba92-45aa2fc6bae8",
+            "621f620b-1e42-4f74-9f37-3ab234bc8444"
+          ],
+          "hit": true,
+          "gold_rank": 1
+        },
+        "hybrid_rerank": {
+          "top5_parent_ids": [
+            "dd5e9c41-fc6a-4c77-b89a-09084cbb1be6",
+            "88c45e4a-b215-4c3c-ad58-ca7d489f0bed",
+            "a050d0af-6788-4bd1-8dd6-c33fd3ff4814",
+            "4267a434-9606-4c99-8b9a-c26513877d65",
+            "8a5d468a-1efe-44d1-aac2-8d8b70dcbf0b"
+          ],
+          "hit": true,
+          "gold_rank": 1
+        }
+      }
+    },
+    {
+      "id": "Q041",
+      "product_id": 10,
+      "question": "被保险人猝死，这款意外险能按意外身故赔吗？",
+      "gold_section_path": [
+        "中国太平洋财产保险股份有限公司个人人身意外伤害保险（互联网）条款",
+        "第二部分 保险责任和责任免除",
+        "第十条 责任免除"
+      ],
+      "gold_parent_id": "38c05ff3-97c4-49ac-8554-70a1519cb10c",
+      "methods": {
+        "dense": {
+          "top5_parent_ids": [
+            "c27af601-4923-4421-9695-229bfb23822c",
+            "60aacade-73c2-49a3-9cff-5e3da06bcfa0",
+            "38c05ff3-97c4-49ac-8554-70a1519cb10c",
+            "38c05ff3-97c4-49ac-8554-70a1519cb10c",
+            "68e339b8-6cc0-485b-bbba-3db0308abc77"
+          ],
+          "hit": true,
+          "gold_rank": 3
+        },
+        "hybrid_rrf": {
+          "top5_parent_ids": [
+            "60aacade-73c2-49a3-9cff-5e3da06bcfa0",
+            "c27af601-4923-4421-9695-229bfb23822c",
+            "38c05ff3-97c4-49ac-8554-70a1519cb10c",
+            "a8e15ea6-1ae2-4142-b629-e8a7cb38290c",
+            "127c7ff1-e931-4381-8256-4ed7c4a3ed0e"
+          ],
+          "hit": true,
+          "gold_rank": 3
+        },
+        "hybrid_rerank": {
+          "top5_parent_ids": [
+            "38c05ff3-97c4-49ac-8554-70a1519cb10c",
+            "c27af601-4923-4421-9695-229bfb23822c",
+            "60aacade-73c2-49a3-9cff-5e3da06bcfa0",
+            "8f102f42-7728-45ba-96ca-a2c6563b4194",
+            "68e339b8-6cc0-485b-bbba-3db0308abc77"
+          ],
+          "hit": true,
+          "gold_rank": 1
+        }
+      }
+    },
+    {
+      "id": "Q042",
+      "product_id": 10,
+      "question": "因意外导致十级伤残，按保险金额的多少比例赔付？",
+      "gold_section_path": [
+        "中国太平洋财产保险股份有限公司个人人身意外伤害保险（互联网）条款",
+        "第二部分 保险责任和责任免除",
+        "第九条 保险责任",
+        "（二）残疾保险责任"
+      ],
+      "gold_parent_id": "72732f73-6a8b-4c34-96f9-a6d7e824490e",
+      "methods": {
+        "dense": {
+          "top5_parent_ids": [
+            "72732f73-6a8b-4c34-96f9-a6d7e824490e",
+            "72732f73-6a8b-4c34-96f9-a6d7e824490e",
+            "0801fbee-9fd8-4de0-9182-eea13f0a6f62",
+            "b44b77c3-7ad4-4760-898b-5ac4ac4f16a2",
+            "5cfdf045-3b14-48a8-b0d5-6ed296e20951"
+          ],
+          "hit": true,
+          "gold_rank": 1
+        },
+        "hybrid_rrf": {
+          "top5_parent_ids": [
+            "72732f73-6a8b-4c34-96f9-a6d7e824490e",
+            "72732f73-6a8b-4c34-96f9-a6d7e824490e",
+            "127c7ff1-e931-4381-8256-4ed7c4a3ed0e",
+            "5cfdf045-3b14-48a8-b0d5-6ed296e20951",
+            "c27af601-4923-4421-9695-229bfb23822c"
+          ],
+          "hit": true,
+          "gold_rank": 1
+        },
+        "hybrid_rerank": {
+          "top5_parent_ids": [
+            "72732f73-6a8b-4c34-96f9-a6d7e824490e",
+            "ee1284f6-0a0e-4860-afd9-bd42c9ec5eb1",
+            "72732f73-6a8b-4c34-96f9-a6d7e824490e",
+            "38c05ff3-97c4-49ac-8554-70a1519cb10c",
+            "e67398c3-10e6-471c-a4c0-0f1b8d60372a"
+          ],
+          "hit": true,
+          "gold_rank": 1
+        }
+      }
+    },
+    {
+      "id": "Q043",
+      "product_id": 10,
+      "question": "被保险人换了工作，应在多少天内通知保险公司？",
+      "gold_section_path": [
+        "中国太平洋财产保险股份有限公司个人人身意外伤害保险（互联网）条款",
+        "第一部分 基本条款",
+        "第五条 被保险人职业变更"
+      ],
+      "gold_parent_id": "5d146e0c-7dda-49d9-9236-4226f6283129",
+      "methods": {
+        "dense": {
+          "top5_parent_ids": [
+            "5d146e0c-7dda-49d9-9236-4226f6283129",
+            "8aa99704-a08f-428e-9075-80c0f93c0248",
+            "72416153-3b2a-410f-bbe5-43ed067251c5",
+            "b44b77c3-7ad4-4760-898b-5ac4ac4f16a2",
+            "ecc4db1a-5f18-41dc-950e-42b6939070ca"
+          ],
+          "hit": true,
+          "gold_rank": 1
+        },
+        "hybrid_rrf": {
+          "top5_parent_ids": [
+            "5d146e0c-7dda-49d9-9236-4226f6283129",
+            "72416153-3b2a-410f-bbe5-43ed067251c5",
+            "b44b77c3-7ad4-4760-898b-5ac4ac4f16a2",
+            "8aa99704-a08f-428e-9075-80c0f93c0248",
+            "c27af601-4923-4421-9695-229bfb23822c"
+          ],
+          "hit": true,
+          "gold_rank": 1
+        },
+        "hybrid_rerank": {
+          "top5_parent_ids": [
+            "5d146e0c-7dda-49d9-9236-4226f6283129",
+            "b44b77c3-7ad4-4760-898b-5ac4ac4f16a2",
+            "72416153-3b2a-410f-bbe5-43ed067251c5",
+            "8aa99704-a08f-428e-9075-80c0f93c0248",
+            "8f102f42-7728-45ba-96ca-a2c6563b4194"
+          ],
+          "hit": true,
+          "gold_rank": 1
+        }
+      }
+    },
+    {
+      "id": "Q044",
+      "product_id": 10,
+      "question": "意外事故发生后，被保险人多少天内身故才可以赔？",
+      "gold_section_path": [
+        "中国太平洋财产保险股份有限公司个人人身意外伤害保险（互联网）条款",
+        "第二部分 保险责任和责任免除",
+        "第九条 保险责任",
+        "（一）身故保险责任"
+      ],
+      "gold_parent_id": "c27af601-4923-4421-9695-229bfb23822c",
+      "methods": {
+        "dense": {
+          "top5_parent_ids": [
+            "c27af601-4923-4421-9695-229bfb23822c",
+            "b44b77c3-7ad4-4760-898b-5ac4ac4f16a2",
+            "72732f73-6a8b-4c34-96f9-a6d7e824490e",
+            "8aa99704-a08f-428e-9075-80c0f93c0248",
+            "38c05ff3-97c4-49ac-8554-70a1519cb10c"
+          ],
+          "hit": true,
+          "gold_rank": 1
+        },
+        "hybrid_rrf": {
+          "top5_parent_ids": [
+            "c27af601-4923-4421-9695-229bfb23822c",
+            "b44b77c3-7ad4-4760-898b-5ac4ac4f16a2",
+            "8aa99704-a08f-428e-9075-80c0f93c0248",
+            "38c05ff3-97c4-49ac-8554-70a1519cb10c",
+            "a8e15ea6-1ae2-4142-b629-e8a7cb38290c"
+          ],
+          "hit": true,
+          "gold_rank": 1
+        },
+        "hybrid_rerank": {
+          "top5_parent_ids": [
+            "c27af601-4923-4421-9695-229bfb23822c",
+            "38c05ff3-97c4-49ac-8554-70a1519cb10c",
+            "72732f73-6a8b-4c34-96f9-a6d7e824490e",
+            "60aacade-73c2-49a3-9cff-5e3da06bcfa0",
+            "a8e15ea6-1ae2-4142-b629-e8a7cb38290c"
+          ],
+          "hit": true,
+          "gold_rank": 1
+        }
+      }
+    },
+    {
+      "id": "Q045",
+      "product_id": 10,
+      "question": "被保险人参加跳伞等高危运动受伤，能赔吗？",
+      "gold_section_path": [
+        "中国太平洋财产保险股份有限公司个人人身意外伤害保险（互联网）条款",
+        "第二部分 保险责任和责任免除",
+        "第十条 责任免除"
+      ],
+      "gold_parent_id": "38c05ff3-97c4-49ac-8554-70a1519cb10c",
+      "methods": {
+        "dense": {
+          "top5_parent_ids": [
+            "5cfdf045-3b14-48a8-b0d5-6ed296e20951",
+            "38c05ff3-97c4-49ac-8554-70a1519cb10c",
+            "38c05ff3-97c4-49ac-8554-70a1519cb10c",
+            "60aacade-73c2-49a3-9cff-5e3da06bcfa0",
+            "c27af601-4923-4421-9695-229bfb23822c"
+          ],
+          "hit": true,
+          "gold_rank": 2
+        },
+        "hybrid_rrf": {
+          "top5_parent_ids": [
+            "5cfdf045-3b14-48a8-b0d5-6ed296e20951",
+            "38c05ff3-97c4-49ac-8554-70a1519cb10c",
+            "60aacade-73c2-49a3-9cff-5e3da06bcfa0",
+            "5d146e0c-7dda-49d9-9236-4226f6283129",
+            "38c05ff3-97c4-49ac-8554-70a1519cb10c"
+          ],
+          "hit": true,
+          "gold_rank": 2
+        },
+        "hybrid_rerank": {
+          "top5_parent_ids": [
+            "5cfdf045-3b14-48a8-b0d5-6ed296e20951",
+            "38c05ff3-97c4-49ac-8554-70a1519cb10c",
+            "8f102f42-7728-45ba-96ca-a2c6563b4194",
+            "290ad32f-d44a-4bcc-bcde-c49923650abe",
+            "72732f73-6a8b-4c34-96f9-a6d7e824490e"
+          ],
+          "hit": true,
+          "gold_rank": 2
+        }
+      }
+    },
+    {
+      "id": "Q046",
+      "product_id": 12,
+      "question": "小学童2号Pro可以给哪些学生或幼儿投保？",
+      "gold_section_path": [
+        "中国人民财产保险股份有限公司学生、幼儿意外伤害保险（互联网专属）条款",
+        "1 总则",
+        "1.3 被保险人"
+      ],
+      "gold_parent_id": "ab79649b-e928-435b-aaae-8cbe2fa7c024",
+      "methods": {
+        "dense": {
+          "top5_parent_ids": [
+            "ab79649b-e928-435b-aaae-8cbe2fa7c024",
+            "f863fbcc-3b1d-4bfb-8087-134ed0ae725e",
+            "fd92716a-e863-4b75-b225-2ceb6eb7337c",
+            "dbb6b765-4e81-416d-9d40-e22d71ca614f",
+            "43eaa14d-6ebd-4238-9999-bec1220047b5"
+          ],
+          "hit": true,
+          "gold_rank": 1
+        },
+        "hybrid_rrf": {
+          "top5_parent_ids": [
+            "ab79649b-e928-435b-aaae-8cbe2fa7c024",
+            "fd92716a-e863-4b75-b225-2ceb6eb7337c",
+            "43eaa14d-6ebd-4238-9999-bec1220047b5",
+            "25e267c8-ff20-4269-8a0d-43e409bad9fc",
+            "f863fbcc-3b1d-4bfb-8087-134ed0ae725e"
+          ],
+          "hit": true,
+          "gold_rank": 1
+        },
+        "hybrid_rerank": {
+          "top5_parent_ids": [
+            "ab79649b-e928-435b-aaae-8cbe2fa7c024",
+            "fd92716a-e863-4b75-b225-2ceb6eb7337c",
+            "f863fbcc-3b1d-4bfb-8087-134ed0ae725e",
+            "37d6830c-fd3b-4b95-80c4-b6570fde40c0",
+            "ec9dc8ba-6fa0-453f-a313-2c067c20a08c"
+          ],
+          "hit": true,
+          "gold_rank": 1
+        }
+      }
+    },
+    {
+      "id": "Q047",
+      "product_id": 12,
+      "question": "这个学平险的保险期间是多久？",
+      "gold_section_path": [
+        "中国人民财产保险股份有限公司学生、幼儿意外伤害保险（互联网专属）条款",
+        "2 保障内容",
+        "2.4 保险期间"
+      ],
+      "gold_parent_id": "25e267c8-ff20-4269-8a0d-43e409bad9fc",
+      "methods": {
+        "dense": {
+          "top5_parent_ids": [
+            "25e267c8-ff20-4269-8a0d-43e409bad9fc",
+            "9bcb6eba-63b5-4ae2-bfc7-5bfbe58c9e50",
+            "15038c7f-92f7-46d1-af72-18b454a9b8e4",
+            "e5d51170-f595-43cd-a425-5d4e9a839563",
+            "4119d1f9-926f-43f0-a928-e1ce3489ab5c"
+          ],
+          "hit": true,
+          "gold_rank": 1
+        },
+        "hybrid_rrf": {
+          "top5_parent_ids": [
+            "25e267c8-ff20-4269-8a0d-43e409bad9fc",
+            "9bcb6eba-63b5-4ae2-bfc7-5bfbe58c9e50",
+            "3b94d8cd-b826-4b63-863a-82e9a7f86709",
+            "15038c7f-92f7-46d1-af72-18b454a9b8e4",
+            "37d6830c-fd3b-4b95-80c4-b6570fde40c0"
+          ],
+          "hit": true,
+          "gold_rank": 1
+        },
+        "hybrid_rerank": {
+          "top5_parent_ids": [
+            "25e267c8-ff20-4269-8a0d-43e409bad9fc",
+            "37d6830c-fd3b-4b95-80c4-b6570fde40c0",
+            "ab79649b-e928-435b-aaae-8cbe2fa7c024",
+            "eff8c2f7-6656-44d1-a8b8-7657ef913bdf",
+            "4119d1f9-926f-43f0-a928-e1ce3489ab5c"
+          ],
+          "hit": true,
+          "gold_rank": 1
+        }
+      }
+    },
+    {
+      "id": "Q048",
+      "product_id": 12,
+      "question": "孩子意外身故，多少天内身故才赔？",
+      "gold_section_path": [
+        "中国人民财产保险股份有限公司学生、幼儿意外伤害保险（互联网专属）条款",
+        "2 保障内容",
+        "2.1 保险责任",
+        "2.1.1 意外身故保险责任"
+      ],
+      "gold_parent_id": "e5d51170-f595-43cd-a425-5d4e9a839563",
+      "methods": {
+        "dense": {
+          "top5_parent_ids": [
+            "e5d51170-f595-43cd-a425-5d4e9a839563",
+            "15038c7f-92f7-46d1-af72-18b454a9b8e4",
+            "4119d1f9-926f-43f0-a928-e1ce3489ab5c",
+            "9c59586e-e00e-43d9-af61-86e8fcd0c505",
+            "25e267c8-ff20-4269-8a0d-43e409bad9fc"
+          ],
+          "hit": true,
+          "gold_rank": 1
+        },
+        "hybrid_rrf": {
+          "top5_parent_ids": [
+            "e5d51170-f595-43cd-a425-5d4e9a839563",
+            "15038c7f-92f7-46d1-af72-18b454a9b8e4",
+            "eff8c2f7-6656-44d1-a8b8-7657ef913bdf",
+            "4f65a75f-b70c-43a4-b4fb-c9b19953237f",
+            "ec9dc8ba-6fa0-453f-a313-2c067c20a08c"
+          ],
+          "hit": true,
+          "gold_rank": 1
+        },
+        "hybrid_rerank": {
+          "top5_parent_ids": [
+            "e5d51170-f595-43cd-a425-5d4e9a839563",
+            "9c59586e-e00e-43d9-af61-86e8fcd0c505",
+            "ec9dc8ba-6fa0-453f-a313-2c067c20a08c",
+            "4119d1f9-926f-43f0-a928-e1ce3489ab5c",
+            "4f65a75f-b70c-43a4-b4fb-c9b19953237f"
+          ],
+          "hit": true,
+          "gold_rank": 1
+        }
+      }
+    },
+    {
+      "id": "Q049",
+      "product_id": 12,
+      "question": "孩子参加滑雪、攀岩等高风险运动受伤，能赔吗？",
+      "gold_section_path": [
+        "中国人民财产保险股份有限公司学生、幼儿意外伤害保险（互联网专属）条款",
+        "2 保障内容",
+        "2.2 责任免除"
+      ],
+      "gold_parent_id": "ec9dc8ba-6fa0-453f-a313-2c067c20a08c",
+      "methods": {
+        "dense": {
+          "top5_parent_ids": [
+            "1b830d3e-4a21-4dac-91ed-bc01de7d57e0",
+            "ec9dc8ba-6fa0-453f-a313-2c067c20a08c",
+            "ec9dc8ba-6fa0-453f-a313-2c067c20a08c",
+            "c5fcd69e-f007-4e85-be6b-ff94d4868b87",
+            "4119d1f9-926f-43f0-a928-e1ce3489ab5c"
+          ],
+          "hit": true,
+          "gold_rank": 2
+        },
+        "hybrid_rrf": {
+          "top5_parent_ids": [
+            "1b830d3e-4a21-4dac-91ed-bc01de7d57e0",
+            "ec9dc8ba-6fa0-453f-a313-2c067c20a08c",
+            "ab79649b-e928-435b-aaae-8cbe2fa7c024",
+            "32b2c8cc-4c25-4330-815b-7be491781b93",
+            "ec9dc8ba-6fa0-453f-a313-2c067c20a08c"
+          ],
+          "hit": true,
+          "gold_rank": 2
+        },
+        "hybrid_rerank": {
+          "top5_parent_ids": [
+            "1b830d3e-4a21-4dac-91ed-bc01de7d57e0",
+            "ec9dc8ba-6fa0-453f-a313-2c067c20a08c",
+            "eff8c2f7-6656-44d1-a8b8-7657ef913bdf",
+            "ab79649b-e928-435b-aaae-8cbe2fa7c024",
+            "4119d1f9-926f-43f0-a928-e1ce3489ab5c"
+          ],
+          "hit": true,
+          "gold_rank": 2
+        }
+      }
+    },
+    {
+      "id": "Q050",
+      "product_id": 12,
+      "question": "孩子猝死，能按意外伤害赔吗？",
+      "gold_section_path": [
+        "中国人民财产保险股份有限公司学生、幼儿意外伤害保险（互联网专属）条款",
+        "2 保障内容",
+        "2.2 责任免除"
+      ],
+      "gold_parent_id": "ec9dc8ba-6fa0-453f-a313-2c067c20a08c",
+      "methods": {
+        "dense": {
+          "top5_parent_ids": [
+            "c5fcd69e-f007-4e85-be6b-ff94d4868b87",
+            "e5d51170-f595-43cd-a425-5d4e9a839563",
+            "4f65a75f-b70c-43a4-b4fb-c9b19953237f",
+            "ec9dc8ba-6fa0-453f-a313-2c067c20a08c",
+            "43eaa14d-6ebd-4238-9999-bec1220047b5"
+          ],
+          "hit": true,
+          "gold_rank": 4
+        },
+        "hybrid_rrf": {
+          "top5_parent_ids": [
+            "c5fcd69e-f007-4e85-be6b-ff94d4868b87",
+            "ec9dc8ba-6fa0-453f-a313-2c067c20a08c",
+            "e5d51170-f595-43cd-a425-5d4e9a839563",
+            "4f65a75f-b70c-43a4-b4fb-c9b19953237f",
+            "4119d1f9-926f-43f0-a928-e1ce3489ab5c"
+          ],
+          "hit": true,
+          "gold_rank": 2
+        },
+        "hybrid_rerank": {
+          "top5_parent_ids": [
+            "c5fcd69e-f007-4e85-be6b-ff94d4868b87",
+            "ec9dc8ba-6fa0-453f-a313-2c067c20a08c",
+            "e5d51170-f595-43cd-a425-5d4e9a839563",
+            "4f65a75f-b70c-43a4-b4fb-c9b19953237f",
+            "ab79649b-e928-435b-aaae-8cbe2fa7c024"
+          ],
+          "hit": true,
+          "gold_rank": 2
+        }
+      }
+    }
+  ]
+}
